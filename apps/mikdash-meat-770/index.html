@@ -1,0 +1,1867 @@
+---
+app_catalog: true
+title: "מקדש מעט בגלות · בית רבינו שבבבל"
+summary: "לימוד קונטרס בית רבינו שבבבל עם ביאור אינטראקטיבי, מצגת, פודקאסטים ובוחן."
+thumbnail: "media/770.webp"
+thumbnail_alt: "חזית בית רבינו שבבבל בברוקלין"
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="parchment">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מקדש מעט בגלות – בית רבינו שבבבל (770)</title>
+
+    <!-- Google Fonts: Frank Ruhl Libre (Scholarly Serif) & Heebo (Modern Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="utilities.css">
+    <meta name="description" content="קונטרס בית רבינו שבבבל עם ביאור, שיעורים, פודקאסטים, מצגת ובוחן.">
+
+    <style>
+        :root, [data-theme="parchment"] {
+            --bg-main: #FAF7F0;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F3EDE0;
+            --border-color: #E5DEC9;
+            --text-primary: #1B2A4A;
+            --text-secondary: #4A5568;
+            --text-muted: #718096;
+            --accent-gold: #C59B27;
+            --accent-gold-soft: rgba(197, 155, 39, 0.14);
+            --header-bg: rgba(20, 32, 58, 0.96);
+            --header-text: #FAF7F0;
+            --reading-scale: 1;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --border-color: #E2E8F0;
+            --text-primary: #0F172A;
+            --text-secondary: #334155;
+            --text-muted: #64748B;
+            --accent-gold: #B4891A;
+            --accent-gold-soft: rgba(180, 137, 26, 0.11);
+            --header-bg: rgba(15, 23, 42, 0.97);
+            --header-text: #FFFFFF;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0B1120;
+            --bg-card: #162033;
+            --bg-subtle: #1F2D45;
+            --border-color: #2E3F5B;
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --accent-gold: #E5B94C;
+            --accent-gold-soft: rgba(229, 185, 76, 0.16);
+            --header-bg: rgba(11, 17, 32, 0.97);
+            --header-text: #F8FAFC;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Heebo', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .theme-subtle {
+            background-color: var(--bg-subtle);
+            border-color: var(--border-color);
+        }
+
+        .theme-text-primary { color: var(--text-primary); }
+        .theme-text-secondary { color: var(--text-secondary); }
+        .theme-text-muted { color: var(--text-muted); }
+        .theme-gold { color: var(--accent-gold); }
+
+        .reading-content {
+            font-size: calc(1.125rem * var(--reading-scale));
+            line-height: 1.9;
+        }
+
+        .kuntres-phrase {
+            border-bottom: 2px dotted var(--accent-gold);
+            cursor: pointer;
+            padding: 0 3px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .kuntres-phrase:hover, .kuntres-phrase.active-phrase {
+            background-color: var(--accent-gold-soft);
+            border-bottom-style: solid;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .gold-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        /* Custom Range Slider for Audio Players */
+        input[type="range"].media-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(197, 155, 39, 0.25);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].media-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #C59B27;
+            cursor: pointer;
+            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.25);
+        }
+
+        /* Subtle equalizers for active podcast */
+        @keyframes eqBar {
+            0%, 100% { height: 25%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 2px;
+            background: #C59B27;
+            animation: eqBar 0.9s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.45s; }
+        .eq-paused .eq-bar { animation-play-state: paused; height: 35%; }
+
+        /* Reading Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(270deg, #C59B27, #F3D97E);
+            z-index: 60;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+    </style>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Scroll Reading Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+    <header id="study-header" class="sticky top-0 z-40 shadow-lg border-b border-gold/30 backdrop-blur-md" style="background-color: var(--header-bg); color: var(--header-text);">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Logo / Site Title -->
+                <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-right focus:outline-none group shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold/30 to-gold/10 border border-gold/60 flex items-center justify-center text-gold group-hover:scale-105 transition shadow-inner">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6a3 3 0 016 0v6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-serif font-bold text-base sm:text-lg leading-tight tracking-wide text-white">מקדש מעט בגלות</div>
+                        <div class="text-[11px] text-gold font-medium tracking-wider">בית רבינו שבבבל | 770</div>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav aria-label="ניווט ראשי" class="hidden xl:flex items-center gap-1" id="desktop-nav">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition">ראשי</button>
+                    <button onclick="switchTab('media')" data-tab="media" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-gold animate-pulse shrink-0"></span>
+                        <span>מדיה ומצגת</span>
+                    </button>
+                    <button onclick="switchTab('kuntres')" data-tab="kuntres" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition">המאמר והביאור</button>
+                    <button onclick="switchTab('shiur')" data-tab="shiur" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition">שיעור פקודי</button>
+                    <button onclick="switchTab('iyunim')" data-tab="iyunim" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition">אוצר עיונים</button>
+                    <button onclick="switchTab('kaftor')" data-tab="kaftor" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition">כפתור ופרח</button>
+                    <button onclick="switchTab('glossary')" data-tab="glossary" class="nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-medium transition">מושגים ובוחן</button>
+                </nav>
+
+                <!-- Utility Controls -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Search Button -->
+                    <button onclick="openSearchModal()" aria-label="חיפוש בכל האתר" title="חיפוש בכל האתר" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5 text-xs sm:text-sm">
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">חיפוש</span>
+                    </button>
+
+                    <!-- Font Size Adjuster -->
+                    <div class="hidden sm:flex items-center bg-white/10 rounded-lg p-0.5 text-xs">
+                        <button onclick="adjustFontSize(-0.1)" title="הקטן גופן" class="px-2 py-1 rounded hover:bg-white/20 transition font-bold">א-</button>
+                        <button onclick="resetFontSize()" title="גודל רגיל" class="px-1.5 py-1 rounded hover:bg-white/20 transition">א</button>
+                        <button onclick="adjustFontSize(0.1)" title="הגדל גופן" class="px-2 py-1 rounded hover:bg-white/20 transition font-bold">א+</button>
+                    </div>
+
+                    <!-- Theme Switcher -->
+                    <div class="flex items-center bg-white/10 rounded-lg p-0.5 text-xs">
+                        <button onclick="setTheme('parchment')" id="theme-btn-parchment" class="theme-pill px-2 py-1 rounded transition">קלף</button>
+                        <button onclick="setTheme('light')" id="theme-btn-light" class="theme-pill px-2 py-1 rounded transition">בהיר</button>
+                        <button onclick="setTheme('dark')" id="theme-btn-dark" class="theme-pill px-2 py-1 rounded transition">כהה</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile / Tablet Horizontal Scrollable Navigation -->
+            <nav aria-label="ניווט ראשי" class="flex xl:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar" id="mobile-nav">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">ראשי</button>
+                <button onclick="switchTab('media')" data-tab="media" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    <span>מדיה ומצגת</span>
+                </button>
+                <button onclick="switchTab('kuntres')" data-tab="kuntres" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">המאמר והביאור</button>
+                <button onclick="switchTab('shiur')" data-tab="shiur" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">שיעור פקודי</button>
+                <button onclick="switchTab('iyunim')" data-tab="iyunim" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">אוצר עיונים</button>
+                <button onclick="switchTab('kaftor')" data-tab="kaftor" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">כפתור ופרח</button>
+                <button onclick="switchTab('glossary')" data-tab="glossary" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition">מושגים ובוחן</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 pb-24">
+
+        <!-- ==================== TAB 1: HOME & TIMELINE ==================== -->
+        <section id="tab-home" class="tab-section space-y-8 animate-fade-in">
+            <div class="study-hero">
+                <div class="study-intro">
+                    <p class="study-kicker">קונטרס בית רבינו שבבבל</p>
+                    <h1>מקדש מעט <em>בגלות</em></h1>
+                    <p class="study-quote">״ואהי להם למקדש מעט״</p>
+                    <p class="study-description">עיון בקונטרס על בית רבינו שבבבל, עם ביאור לפי סעיפים, שיעורים ומדריך חזותי.</p>
+                    <div class="study-actions">
+                        <button type="button" onclick="switchTab('kuntres')">ללימוד המאמר <span aria-hidden="true">←</span></button>
+                        <button type="button" onclick="openMediaSection('slides')">למדריך החזותי</button>
+                    </div>
+                </div>
+                <figure class="study-photo">
+                    <img src="media/770.webp" fetchpriority="high" width="1200" height="997" alt="חזית בית רבינו, 770 איסטרן פארקוויי בברוקלין">
+                    <figcaption>בית רבינו שבבבל <bdi>770 Eastern Parkway</bdi></figcaption>
+                </figure>
+            </div>
+            <!-- Media Spotlight Strip -->
+            <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3 flex-1">
+                        <h2 class="font-serif text-2xl font-bold theme-text-primary shrink-0">להאזנה ולצפייה</h2>
+                        <div class="flex-1 gold-divider"></div>
+                    </div>
+                    <button onclick="switchTab('media')" class="text-xs sm:text-sm font-bold theme-gold hover:underline shrink-0">למרכז המדיה המלא ←</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Spotlight 1: Podcast 1 -->
+                    <div class="theme-card rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-gold/60 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold/15 theme-gold text-[11px] font-bold">פודקאסט עומק • 12:30</span>
+                                <span class="text-xs theme-text-muted">🎧 אודיו</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold theme-text-primary mb-1.5">למה המקדש השלישי ינחת קודם בברוקלין?</h3>
+                            <p class="text-sm theme-text-secondary leading-relaxed">
+                                שיחה מרתקת שמפרקת את הקונטרס לשפה יומיומית: 770 כ"ראוטר אלחוטי", משל הלימוזינה של הכרת הטוב, ואבני הלגו של החדר הפרטי.
+                            </p>
+                        </div>
+                        <button onclick="playPodcast(0); openMediaSection('podcasts')" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navyDeep text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-goldLight" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>נגן פרק עכשיו</span>
+                        </button>
+                    </div>
+
+                    <!-- Spotlight 2: Podcast 2 -->
+                    <div class="theme-card rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-gold/60 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold/15 theme-gold text-[11px] font-bold">פודקאסט קצר • 05:10</span>
+                                <span class="text-xs theme-text-muted">🎧 אודיו</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold theme-text-primary mb-1.5">איך בתי הכנסת בגלות יעופו לירושלים?</h3>
+                            <p class="text-sm theme-text-secondary leading-relaxed">
+                                שגרירויות רוחניות בגלות, נשיא הדור כמגנט שמושך את השכינה, והמחשבה המפתיעה: האם גם שרתים דיגיטליים יתחברו למקדש?
+                            </p>
+                        </div>
+                        <button onclick="playPodcast(1); openMediaSection('podcasts')" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navyDeep text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-goldLight" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>נגן פרק עכשיו</span>
+                        </button>
+                    </div>
+
+                    <!-- Spotlight 3: Explainer Video -->
+                    <div class="theme-card rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-gold/60 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold/15 theme-gold text-[11px] font-bold">סרטון פיענוח • 05:57</span>
+                                <span class="text-xs theme-text-muted">🎬 וידאו</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold theme-text-primary mb-1.5">פיענוח קונטרס בית רבינו שבבבל</h3>
+                            <p class="text-sm theme-text-secondary leading-relaxed">
+                                סקירה חזותית מונפשת ב-5 חלקים: מהפרדוקס התיאולוגי של השכינה בגלות ועד הבית המשולש ושיבת המקדש לירושלים.
+                            </p>
+                        </div>
+                        <button onclick="openMediaSection('video')" class="w-full py-2.5 rounded-xl bg-gold hover:bg-goldLight text-navy text-sm font-bold transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>צפה בסרטון</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- אקדמות מילין (Opening Quote Cards) -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <h2 class="font-serif text-2xl font-bold theme-text-primary">אקדמות מילין</h2>
+                    <div class="flex-1 gold-divider"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="theme-card rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-1.5 h-full bg-gold"></div>
+                        <div class="text-xs font-bold theme-gold uppercase tracking-wider mb-2">תיאור חסידי • "התמים" (חוברת ב' ע' קכו)</div>
+                        <blockquote class="font-serif text-lg sm:text-xl leading-relaxed theme-text-primary mb-3">
+                            "מיום שחרב בית המקדש וקדשי קדשים עד אשר ירחם השי"ת וישלח לנו גואל צדק... ויבנה לנו את ירושלים ובית המקדש עם הקדשי קדשים, הנה ליובאוויטש הוא ירושלים שלנו, והבית הכנסת אשר כ"ק אדמו"ר מתפלל בו הוא בית המקדש שלנו."
+                        </blockquote>
+                        <p class="text-sm theme-text-secondary">
+                            עניינה של תורת החסידות הוא גאולת השכינה מהגלות; לכן המקום ממנו נפוצים מעיינות החסידות בכל רחבי תבל הוא המקום בו שורה השכינה בזמן הגלות.
+                        </p>
+                    </div>
+
+                    <div class="theme-card rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-1.5 h-full bg-navy"></div>
+                        <div class="text-xs font-bold theme-gold uppercase tracking-wider mb-2">מדברי האדמו"ר מבעלז זי"ע</div>
+                        <blockquote class="font-serif text-lg sm:text-xl leading-relaxed theme-text-primary mb-3">
+                            "כשמשיח יתגלה יעברו כל בתי כנסיות ייעתקו ממקומם ויקבעו בירושלים, הבית הכנסת הזה יהיה בין חשובי בתי הכנסת שבירושלים! ובמה תתבטא חשיבותו? – כשהכהן גדול יכין את צעדו לערוך את ה'עבודה' שבמקדש יעבור דרך בית הכנסת – מקדש מעט – שלי!"
+                        </blockquote>
+                        <p class="text-sm theme-text-secondary">
+                            ואף ביאר: [וא"ת הרי אין עושין קפנדריא? מקדושה לקדושה יתירה שאני], ונקב במספר מסוים של 'תריסר' או 'תליסר' (12 או 13) בתי כנסיות שיעמדו סחור סחור לבית המקדש.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Timeline: מסע השכינה והמקדש -->
+            <div id="timeline-anchor" class="pt-2">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold theme-text-primary">מסע השכינה והמקדש</h2>
+                        <p class="text-sm theme-text-muted">לחץ על כל תחנה בציר הזמן כדי לגלות את המשכיות המקדש מהמדבר ועד הגאולה</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="stepTimeline(-1)" class="px-3 py-1.5 rounded-lg theme-card hover:border-gold text-sm font-medium theme-text-primary transition">תחנה קודמת</button>
+                        <button onclick="stepTimeline(1)" class="px-3 py-1.5 rounded-lg bg-navy text-white hover:bg-navy/90 text-sm font-medium transition">תחנה הבאה</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-5" id="timeline-steps"></div>
+                <div id="timeline-detail" class="theme-card rounded-2xl p-6 sm:p-8 shadow-md border-t-4 border-t-gold animate-fade-in"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: MEDIA HUB (PODCASTS, SLIDES, VIDEO, FILES) ==================== -->
+        <section id="tab-media" class="tab-section hidden space-y-6 animate-fade-in">
+            <!-- Media Hub Header & Sub-navigation -->
+            <div class="theme-card rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold theme-gold uppercase tracking-wider">מרכז המולטימדיה והקבצים</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold theme-text-primary mt-0.5">פודקאסטים, מצגת חזותית וסרטון פיענוח</h2>
+                </div>
+                <div class="flex flex-wrap gap-1.5 theme-subtle p-1.5 rounded-xl border">
+                    <button onclick="switchMediaSubTab('podcasts')" data-subtab="podcasts" class="media-sub-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">🎧 פודקאסטים (2)</button>
+                    <button onclick="switchMediaSubTab('slides')" data-subtab="slides" class="media-sub-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">🖼️ המדריך החזותי (14)</button>
+                    <button onclick="switchMediaSubTab('video')" data-subtab="video" class="media-sub-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">🎬 סרטון פיענוח</button>
+                    <button onclick="switchMediaSubTab('files')" data-subtab="files" class="media-sub-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">📁 ספריית קבצים</button>
+                </div>
+            </div>
+
+            <!-- SUB-TAB A: PODCASTS -->
+            <div id="media-sub-podcasts" class="media-sub-section space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="podcasts-grid"></div>
+            </div>
+
+            <!-- SUB-TAB B: PRESENTATION SLIDES VIEWER -->
+            <div id="media-sub-slides" class="media-sub-section hidden space-y-5">
+                <div class="theme-card rounded-2xl p-4 sm:p-6 shadow-md space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold theme-gold">Architecture_of_Holiness.pptx • המדריך החזותי המלא</div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold theme-text-primary" id="slide-current-title">קונטרס בית רבינו שבבבל: המדריך החזותי</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleSlideshow()" id="slideshow-btn" class="px-3 py-1.5 rounded-lg theme-subtle hover:border-gold border text-xs font-semibold theme-text-primary transition">▶ הפעלה אוטומטית</button>
+                            <button onclick="openSlideLightbox()" class="px-3 py-1.5 rounded-lg bg-navy text-white hover:bg-navyDeep text-xs font-semibold transition">⛶ מסך מלא</button>
+                        </div>
+                    </div>
+
+                    <!-- Main Slide Stage -->
+                    <div class="relative rounded-2xl overflow-hidden bg-navyDeep border border-gold/40 shadow-xl group">
+                        <img id="main-slide-img" src="media/slide_01.webp" data-media-key="slide_01" alt="שקף מצגת" class="w-full max-h-[62vh] object-contain mx-auto cursor-zoom-in" onclick="openSlideLightbox()">
+                        <!-- Prev / Next Arrows (RTL: Right is Prev, Left is Next) -->
+                        <button onclick="stepSlide(-1)" title="שקף קודם" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-navy/85 hover:bg-gold text-white hover:text-navy flex items-center justify-center shadow-lg transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <button onclick="stepSlide(1)" title="שקף הבא" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-navy/85 hover:bg-gold text-white hover:text-navy flex items-center justify-center shadow-lg transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/70 text-goldLight text-xs font-bold backdrop-blur-sm" id="slide-counter">שקף 1 מתוך 14</div>
+                    </div>
+
+                    <!-- Slide Caption & Link to Kuntres -->
+                    <div class="p-4 rounded-xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="text-sm sm:text-base theme-text-secondary leading-relaxed" id="slide-current-desc"></p>
+                        <button id="slide-kuntres-jump" class="shrink-0 px-3.5 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 theme-gold text-xs font-bold border border-gold/40 transition hidden">עבור לסעיף במאמר ←</button>
+                    </div>
+
+                    <!-- Thumbnail Strip -->
+                    <div class="flex gap-2.5 overflow-x-auto pb-2 pt-1" id="slides-thumbnails"></div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB C: EXPLAINER VIDEO -->
+            <div id="media-sub-video" class="media-sub-section hidden space-y-5">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8 theme-card rounded-2xl p-4 sm:p-6 shadow-md space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold theme-gold">סרטון פיענוח מונפש • 05:57</span>
+                                <h3 class="font-serif text-2xl font-bold theme-text-primary">פיענוח קונטרס בית רבינו שבבבל</h3>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-xs">
+                                <span class="theme-text-muted">מהירות:</span>
+                                <button onclick="setVideoSpeed(1)" class="vid-speed-btn px-2 py-1 rounded-md bg-navy text-white font-bold" data-speed="1">1x</button>
+                                <button onclick="setVideoSpeed(1.25)" class="vid-speed-btn px-2 py-1 rounded-md theme-subtle theme-text-primary font-semibold" data-speed="1.25">1.25x</button>
+                                <button onclick="setVideoSpeed(1.5)" class="vid-speed-btn px-2 py-1 rounded-md theme-subtle theme-text-primary font-semibold" data-speed="1.5">1.5x</button>
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden bg-black border border-gold/40 shadow-lg">
+                            <video id="explainer-video" controls playsinline preload="none" class="w-full aspect-video bg-black" src="media/explainer_video.mp4"></video>
+                        </div>
+
+                        <p class="text-sm theme-text-secondary leading-relaxed">
+                            סקירה מובנית וברורה של הרעיונות המרכזיים בקונטרס בית רבינו שבבבל – מהפרדוקס של השכינה בגלות, דרך ההיררכיה של בתי הכנסת ו"בית רבינו", מסע חב"ד לאמריקה והמספר 770, ועד חזון הבית המשולש ושיבת המקדש לירושלים.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Video Chapters -->
+                    <div class="lg:col-span-4 theme-card rounded-2xl p-5 shadow-md space-y-3">
+                        <div class="border-b border-parchmentBorder/60 pb-2.5">
+                            <h4 class="font-serif text-xl font-bold theme-text-primary">פרקי הסרטון</h4>
+                            <p class="text-xs theme-text-muted">לחץ על כל פרק לקפיצה מיידית בזמן</p>
+                        </div>
+                        <div class="space-y-2" id="video-chapters-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB D: FILES LIBRARY -->
+            <div id="media-sub-files" class="media-sub-section hidden space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="files-library-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: KUNTRES & INTERACTIVE COMMENTARY ==================== -->
+        <section id="tab-kuntres" class="tab-section hidden space-y-5 animate-fade-in">
+            <div class="theme-card rounded-2xl p-4 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-serif text-2xl font-bold theme-text-primary">קונטרס "ואהי להם למקדש מעט"</h2>
+                        <p class="text-xs sm:text-sm theme-text-muted">בחר מצב קריאה ולחץ על ביטויים מודגשים לפתיחת ביאור "למבקשי השם"</p>
+                    </div>
+                    <div class="inline-flex rounded-xl p-1 theme-subtle border self-start">
+                        <button onclick="setKuntresMode('interactive')" id="mode-btn-interactive" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">מצב אינטראקטיבי</button>
+                        <button onclick="setKuntresMode('clean')" id="mode-btn-clean" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">מקור נקי</button>
+                        <button onclick="setKuntresMode('interwoven')" id="mode-btn-interwoven" class="mode-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">ביאור משולב</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-parchmentBorder/60" id="kuntres-pills"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 space-y-6" id="kuntres-container"></div>
+                <aside id="desktop-commentary-sidebar" class="hidden lg:block lg:col-span-4 sticky top-24">
+                    <div class="theme-card rounded-2xl p-5 shadow-md border-t-4 border-t-gold" id="sidebar-content"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: PARSHAT PEKUDEI SHIUR ==================== -->
+        <section id="tab-shiur" class="tab-section hidden space-y-6 animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold theme-gold uppercase tracking-wider">סיכום השיעור המלא</span>
+                    <h2 class="font-serif text-3xl font-bold theme-text-primary mt-1">שיעור לפרשת פקודי ומקדש מעט</h2>
+                    <p class="text-sm theme-text-secondary mt-1">הקשר בין הקמת המשכן, מסכת מגילה, הכותל המערבי והנסיעה ל-770</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="toggleAllShiur(true)" class="px-3.5 py-2 rounded-xl theme-card hover:border-gold text-xs font-semibold theme-text-primary transition">פתח הכל</button>
+                    <button onclick="toggleAllShiur(false)" class="px-3.5 py-2 rounded-xl theme-card hover:border-gold text-xs font-semibold theme-text-primary transition">סגור הכל</button>
+                </div>
+            </div>
+            <div class="space-y-3.5" id="shiur-list"></div>
+        </section>
+
+        <!-- ==================== TAB 5: OTZAR IYUNIM ==================== -->
+        <section id="tab-iyunim" class="tab-section hidden space-y-6 animate-fade-in">
+            <div>
+                <span class="text-xs font-bold theme-gold uppercase tracking-wider">עיונים ופלפולים מעמיקים</span>
+                <h2 class="font-serif text-3xl font-bold theme-text-primary mt-1">אוצר עיונים</h2>
+                <p class="text-sm theme-text-secondary mt-1">שאלות, דיוקים בהלכה ובחסידות ויישובים עמוקים בסוגיית בית רבינו שבבבל</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="iyunim-grid"></div>
+        </section>
+
+        <!-- ==================== TAB 6: KAFTOR VAFERACH ==================== -->
+        <section id="tab-kaftor" class="tab-section hidden space-y-6 animate-fade-in">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold theme-gold uppercase tracking-wider">כולם שתו ממעיין טהור אחד</span>
+                    <h2 class="font-serif text-3xl font-bold theme-text-primary mt-1">כפתור ופרח</h2>
+                    <p class="text-sm theme-text-secondary mt-1">מקבילות מרתקות מתורתם של אדמו"רי החסידות וגדולי ישראל לנושאי הקונטרס</p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="kaftor-filters">
+                    <button onclick="filterKaftor('all')" data-filter="all" class="kaftor-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition">הכל</button>
+                    <button onclick="filterKaftor('mikdash')" data-filter="mikdash" class="kaftor-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition">מקדש מעט</button>
+                    <button onclick="filterKaftor('america')" data-filter="america" class="kaftor-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition">המשיח יתגלה באמריקה</button>
+                    <button onclick="filterKaftor('shvutecha')" data-filter="shvutecha" class="kaftor-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition">את שבותך – עם שבותך</button>
+                </div>
+            </div>
+            <div class="space-y-6" id="kaftor-container"></div>
+        </section>
+
+        <!-- ==================== TAB 7: GLOSSARY & INTERACTIVE QUIZ ==================== -->
+        <section id="tab-glossary" class="tab-section hidden space-y-6 animate-fade-in">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold theme-gold uppercase tracking-wider">ביאור מושגי יסוד ובחינת בקיאות</span>
+                    <h2 class="font-serif text-3xl font-bold theme-text-primary mt-1">מילון מושגים ובוחן ידע</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="inline-flex rounded-xl p-1 theme-subtle border">
+                        <button onclick="switchGlossaryMode('terms')" id="gl-btn-terms" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">📖 מילון מושגים</button>
+                        <button onclick="switchGlossaryMode('quiz')" id="gl-btn-quiz" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">✨ בוחן ידע (8 שאלות)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glossary View -->
+            <div id="glossary-terms-view" class="space-y-4">
+                <div class="relative w-full sm:w-80">
+                    <input type="text" id="glossary-search" oninput="renderGlossary()" placeholder="סנן מושגים..." class="w-full pr-10 pl-4 py-2 rounded-xl theme-card text-sm theme-text-primary focus:outline-none focus:ring-2 focus:ring-gold">
+                    <svg class="w-4 h-4 theme-text-muted absolute right-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="glossary-grid"></div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="glossary-quiz-view" class="hidden max-w-3xl mx-auto">
+                <div class="theme-card rounded-2xl p-6 sm:p-8 shadow-md space-y-5" id="quiz-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="mt-auto border-t border-gold/20 py-6 text-center theme-subtle">
+        <div class="max-w-7xl mx-auto px-4 space-y-1.5">
+            <div class="font-serif font-bold text-base theme-text-primary">יחי אדוננו מורנו ורבינו מלך המשיח לעולם ועד</div>
+            <p class="text-xs theme-text-muted">מקדש מעט בגלות – בית רבינו שבבבל (770) • מהדורת מולטימדיה אינטראקטיבית משודרגת</p>
+        </div>
+        <p class="mt-2 text-xs theme-text-muted"><a class="underline" href="https://commons.wikimedia.org/wiki/File:770Lubavitch.JPG">צילום 770 · Sagtkd, Wikimedia Commons</a></p>
+    </footer>
+
+    <!-- ==================== PERSISTENT FLOATING MINI AUDIO PLAYER ==================== -->
+    <audio id="global-podcast-audio" preload="metadata"></audio>
+    <div id="mini-player" class="fixed bottom-3 left-3 right-3 sm:left-6 sm:right-6 z-40 max-w-4xl mx-auto rounded-2xl bg-navyDeep/95 text-white border border-gold/50 shadow-2xl backdrop-blur-md px-4 py-3 hidden animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="mini-eq" class="flex items-end gap-0.5 h-5 shrink-0 eq-paused">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-[11px] text-goldLight font-bold">מתנגן כעת • פודקאסט</div>
+                    <div id="mini-title" class="text-sm font-semibold truncate text-white"></div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3 flex-1 sm:max-w-md">
+                <button onclick="skipAudio(-15)" title="15 שניות אחורה" class="p-1.5 rounded-lg hover:bg-white/15 text-xs font-bold shrink-0">-15</button>
+                <button onclick="togglePlayPause()" id="mini-play-btn" class="w-9 h-9 rounded-full bg-gold hover:bg-goldLight text-navy flex items-center justify-center font-bold shrink-0 shadow">▶</button>
+                <button onclick="skipAudio(15)" title="15 שניות קדימה" class="p-1.5 rounded-lg hover:bg-white/15 text-xs font-bold shrink-0">+15</button>
+                <div class="flex-1 flex items-center gap-2 min-w-0">
+                    <span id="mini-cur-time" class="text-[11px] text-slate-300 tabular-nums shrink-0">00:00</span>
+                    <input type="range" id="mini-seek" min="0" max="100" value="0" oninput="seekGlobalAudio(this.value)" class="media-slider w-full" dir="ltr">
+                    <span id="mini-dur-time" class="text-[11px] text-slate-300 tabular-nums shrink-0">00:00</span>
+                </div>
+                <button onclick="cycleAudioSpeed()" id="mini-speed-btn" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold shrink-0">1x</button>
+                <button onclick="closeMiniPlayer()" title="סגור נגן" class="p-1.5 rounded-lg hover:bg-white/15 text-slate-300 hover:text-white shrink-0">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE FULLSCREEN LIGHTBOX MODAL ==================== -->
+    <div id="slide-lightbox" class="fixed inset-0 z-50 hidden bg-black/92 backdrop-blur-sm flex flex-col items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-6xl flex items-center justify-between text-white mb-3">
+            <div class="font-serif font-bold text-base sm:text-xl text-goldLight" id="lightbox-title"></div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-300" id="lightbox-counter"></span>
+                <button onclick="closeSlideLightbox()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-sm font-bold">סגור (ESC)</button>
+            </div>
+        </div>
+        <div class="relative w-full max-w-6xl flex-1 flex items-center justify-center min-h-0">
+            <img id="lightbox-img" src="" alt="שקף במסך מלא" class="max-w-full max-h-[82vh] object-contain rounded-xl shadow-2xl border border-gold/40">
+            <button onclick="stepSlide(-1)" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy/90 hover:bg-gold text-white hover:text-navy flex items-center justify-center shadow-lg transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button onclick="stepSlide(1)" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy/90 hover:bg-gold text-white hover:text-navy flex items-center justify-center shadow-lg transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MOBILE COMMENTARY DRAWER ==================== -->
+    <div id="mobile-drawer-overlay" onclick="closeMobileDrawer()" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden transition-opacity"></div>
+    <div id="mobile-drawer" class="fixed bottom-0 left-0 right-0 z-50 theme-card rounded-t-3xl shadow-2xl border-t-4 border-t-gold max-h-[80vh] overflow-y-auto transform translate-y-full transition-transform duration-300 lg:hidden p-5">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-parchmentBorder/60">
+            <span class="font-serif font-bold text-lg theme-gold">ביאור אינטראקטיבי</span>
+            <button onclick="closeMobileDrawer()" class="p-1.5 rounded-lg theme-subtle theme-text-primary">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div id="mobile-drawer-content"></div>
+    </div>
+
+    <!-- ==================== GLOBAL SEARCH MODAL ==================== -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 backdrop-blur-sm">
+        <div class="theme-card w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-gold/40">
+            <div class="flex items-center gap-3 p-4 border-b border-parchmentBorder/60">
+                <svg class="w-5 h-5 theme-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="global-search-input" oninput="performGlobalSearch()" placeholder="חפש במאמר, בפודקאסטים, במצגת, בסרטון, בשיעור או במושגים..." class="w-full bg-transparent text-base theme-text-primary focus:outline-none">
+                <button onclick="closeSearchModal()" class="p-1.5 rounded-lg theme-subtle theme-text-muted hover:theme-text-primary text-xs font-bold">ESC</button>
+            </div>
+            <div id="search-results" class="max-h-[60vh] overflow-y-auto p-3 space-y-2">
+                <p class="text-center text-sm theme-text-muted py-8">הקלד מילת חיפוש (למשל: 770, ברוקלין, שף ויתיב, ראוטר, פקודי, פרצת, תלפיות)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT DATA & APPLICATION LOGIC ==================== -->
+    <script>
+        const __MEDIA__ = {"explainer_video": "media/explainer_video.mp4", "podcast1": "media/podcast1.m4a", "podcast2": "media/podcast2.m4a", "slide_01": "media/slide_01.webp", "slide_02": "media/slide_02.webp", "slide_03": "media/slide_03.webp", "slide_04": "media/slide_04.webp", "slide_05": "media/slide_05.webp", "slide_06": "media/slide_06.webp", "slide_07": "media/slide_07.webp", "slide_08": "media/slide_08.webp", "slide_09": "media/slide_09.webp", "slide_10": "media/slide_10.webp", "slide_11": "media/slide_11.webp", "slide_12": "media/slide_12.webp", "slide_13": "media/slide_13.webp", "slide_14": "media/slide_14.webp"};
+        document.querySelectorAll('[data-media-key]').forEach(el => {
+            const key = el.getAttribute('data-media-key');
+            if (__MEDIA__[key]) el.setAttribute('src', __MEDIA__[key]);
+        });
+
+        // =========================================================================
+        // 1. MEDIA & MULTIMEDIA DATA
+        // =========================================================================
+        const PODCASTS_DATA = [
+            {
+                id: "pod-1",
+                title: "למה המקדש השלישי ינחת קודם בברוקלין?",
+                subtitle: "שיחת עומק מרתקת בשפה פשוטה ויומיומית על קונטרס בית רבינו שבבבל",
+                duration: "12:30",
+                fileName: "למה המקדש השלישי ינחת קודם בברוקלין.m4a",
+                src: __MEDIA__["podcast1"],
+                badge: "פרק 1 • העמקה מלאה",
+                takeaways: [
+                    "השכינה בגלות אינה 'חפץ במזוודה' אלא הורה שיוצא יחד עם ילדיו כדי לשמור עליהם.",
+                    "בית רבינו (770) מתפקד כמטה הראשי ו'ראוטר אלחוטי' שמשדר קדושה לכל בתי הכנסת בעולם.",
+                    "ירידת המקדש השלישי קודם ב-770 היא כמו לימוזינה שבאה לאסוף זוכה מביתה – ביטוי עמוק של הכרת הטוב.",
+                    "כל מעשה טוב בחדר הפרטי שלנו הופך את הקירות ל'אבני לגו' שיתחברו לבית המקדש השלישי."
+                ],
+                chapters: [
+                    { time: 0, label: "00:00", title: "פתיחה: חורבן שאינו סוף מוחלט" },
+                    { time: 120, label: "02:00", title: "השכינה יוצאת לגלות כמו הורה" },
+                    { time: 238, label: "03:58", title: "ר' יצחק ור' אלעזר – סניפים מול המטה הראשי" },
+                    { time: 317, label: "05:17", title: "אבני ירושלים ובית הכנסת 'שף ויתיב'" },
+                    { time: 418, label: "06:58", title: "770 כראוטר אלחוטי וגימטריא 'פרצת'" },
+                    { time: 525, label: "08:45", title: "עקירת בתי הכנסת והירידה בברוקלין" },
+                    { time: 596, label: "09:56", title: "משל הלימוזינה – עיקרון הכרת הטוב" },
+                    { time: 647, label: "10:47", title: "החדר הפרטי שלך כאבן לגו למקדש השלישי" }
+                ]
+            },
+            {
+                id: "pod-2",
+                title: "איך בתי הכנסת בגלות יעופו לירושלים?",
+                subtitle: "מסע קצר ומאיר עיניים על שגרירויות רוחניות, נשיא הדור וחיבור העתיד",
+                duration: "05:10",
+                fileName: "איך בתי הכנסת בגלות יעופו לירושלים.m4a",
+                src: __MEDIA__["podcast2"],
+                badge: "פרק 2 • קצר וממוקד",
+                takeaways: [
+                    "בתי הכנסת בגלות הם כמו 'שגרירויות' – פיסה קטנה מהבית שמעניקה תחושת שייכות בכל מדינה.",
+                    "נשיא הדור הוא כמו 'מגנט' רוחני שמושך אליו את הקהילה והופך את מקומו למרכז השכינה.",
+                    "בגאולה כל בתי הכנסת והחדרים שבהם למדו ועשו טוב 'יקבלו כרטיס טיסה' ויתחברו כפאזל לירושלים.",
+                    "מחשבה מעוררת השראה לסיום: האם גם השרתים הדיגיטליים שמארחים שיעורי תורה יתחברו למקדש?"
+                ],
+                chapters: [
+                    { time: 0, label: "00:00", title: "פתיחה: משל השגרירויות במדינות זרות" },
+                    { time: 55, label: "00:55", title: "מקדש מעט וסיפור 'שף ויתיב'" },
+                    { time: 110, label: "01:50", title: "בית רבינו ב-770 – המגנט הרוחני" },
+                    { time: 180, label: "03:00", title: "בתי הכנסת עפים ומתחברים כפאזל לירושלים" },
+                    { time: 222, label: "03:42", title: "איך גם חדר שינה פרטי מקבל כרטיס טיסה" },
+                    { time: 265, label: "04:25", title: "מחשבה עכשווית: מה עם שרתים דיגיטליים?" }
+                ]
+            }
+        ];
+
+        const SLIDES_DATA = [
+            { num: 1, title: "קונטרס בית רבינו שבבבל: המדריך החזותי", desc: "שער המדריך החזותי – ביאור מובנה לסדר הקונטרס, הרעיונות המרכזיים ומושגי היסוד – אות אחר אות.", img: __MEDIA__["slide_01"], kuntresId: null },
+            { num: 2, title: "המסע של השכינה: מבית המקדש ל\"בית רבינו\"", desc: "ארבע תחנות העל במסע השכינה: בית המקדש בירושלים → יציאה לגלות (\"שף ויתיב\") → התגלות בבבל (\"בית רבינו\") → חזרה לירושלים בגאולה השלימה.", img: __MEDIA__["slide_02"], kuntresId: "sec-1" },
+            { num: 3, title: "אות א': \"ואהי להם למקדש מעט\"", desc: "דיאגרמת החיבור בין תורה (ד' אמות של הלכה) לתפילה (בתי כנסיות): במרכז עומד \"בית רבינו שבבבל\" כתמורת לשכת הגזית שבמקדש.", img: __MEDIA__["slide_03"], kuntresId: "sec-1" },
+            { num: 4, title: "אות ב': תמורת המקדש שבירושלים", desc: "טבלת השוואה בין \"מקדש מעט\" רגיל (חלק מהשכינה, במקומות רבים) לבין \"בית רבינו שבבבל\" (כללות השכינה, מקום יחיד ומרכזי, חיבור עצמי למקדש).", img: __MEDIA__["slide_04"], kuntresId: "sec-2" },
+            { num: 5, title: "אות ג': החיבור למקדש העתיד", desc: "תרשים מעגלי: בית המקדש השלישי בירושלים במרכז, אליו מחובר \"בית רבינו שבבבל\" ממש ללא הפסק, ובאמצעותו מתחברים כל בתי הכנסיות בעולם.", img: __MEDIA__["slide_05"], kuntresId: "sec-3" },
+            { num: 6, title: "אות ד': נקודת הזינוק של הגאולה", desc: "שלושת שלבי הגאולה: (1) בזמן הגלות – מלך המשיח בונה מקדש מעט במקומו; (2) תחילת הגאולה – המקדש העתידי יורד תחילה לבית רבינו; (3) השלמה – שיבה משותפת לירושלים.", img: __MEDIA__["slide_06"], kuntresId: "sec-4" },
+            { num: 7, title: "אות ה': \"הנשיא הוא הכל\"", desc: "מעגלים קונצנטריים של המנגנון הרוחני: נשיא הדור (המשיח שבדור) כולל את כלל ישראל, ולכן ביתו (\"תלפיות\") מושך אליו את השראת כללות השכינה.", img: __MEDIA__["slide_07"], kuntresId: "sec-5" },
+            { num: 8, title: "אות ו': \"בית רבינו\" בדורנו אנו", desc: "מפת \"עשר גלויות גלתה ליובאוויטש\": מליובאוויטש דרך רוסטוב, פטרבורג, ריגה ופולין ועד אמריקה (ניו יורק – 770) בחצי הכדור התחתון.", img: __MEDIA__["slide_08"], kuntresId: "sec-6" },
+            { num: 9, title: "אות ז': סוד המספר 770 ושם הנשיא", desc: "פיצוח הגימטריא של 770 (\"פרצת\" ו\"בית משיח\", שלימות 7-70-700) לצד משמעות השמות \"יוסף יצחק\" (קיבוץ גלויות והשמחה השלימה).", img: __MEDIA__["slide_09"], kuntresId: "sec-7" },
+            { num: 10, title: "אות ח': הלכה למעשה – הרחבת 770", desc: "שרטוט אדריכלי של הרחבת 770: \"תלפיות\" ברוב עם הדרת מלך, החובה והזכות להשתתף בגופו ובממונו, וההכנה הישירה לירידת המקדש.", img: __MEDIA__["slide_10"], kuntresId: "sec-8" },
+            { num: 11, title: "מושגי יסוד במשנת הקונטרס", desc: "ארבעת עמודי התווך של הקונטרס: הנשיא הוא הכל, שף ויתיב, רוב מניין ורוב בניין, ועשה כאן ארץ ישראל.", img: __MEDIA__["slide_11"], kuntresId: null },
+            { num: 12, title: "טועמיה: \"הראוי מצדקתו להיות גואל\" בכל דור", desc: "רצף הדורות מתקופת התלמוד, דרך הראשונים והרמב\"ם ועד תקופת החסידות – הזיהוי העתיק של נשיא הדור כמשיח שבדור.", img: __MEDIA__["slide_12"], kuntresId: "sec-5" },
+            { num: 13, title: "מהות ה\"מקדש\" בעין החסידות", desc: "שלושת העמודים: עבר (המקדש הפיזי בירושלים), הווה – העבודה (בית רבינו שבבבל 770 בכוח ה\"פרצת\"), ועתיד (ירושלים מתפשטת בכל הארצות).", img: __MEDIA__["slide_13"], kuntresId: "sec-8" },
+            { num: 14, title: "תכף ומיד ממש – שער העלייה להר הבית", desc: "שקף הסיום: \"ומשם ישוב לירושלים, ביחד עם כל בתי כנסיות ובתי מדרשות שבכל העולם... בניין 770 והרחבתו אינם רק ציון דרך בגלות, אלא שער העלייה להר הבית בגאולה השלימה.\"", img: __MEDIA__["slide_14"], kuntresId: "sec-8" }
+        ];
+
+        const VIDEO_CHAPTERS = [
+            { time: 0, label: "00:00", title: "פתיחה ומפת הדרכים (5 חלקים)" },
+            { time: 57, label: "00:57", title: "חלק 1: השכינה בגלות – פרדוקס תיאולוגי" },
+            { time: 88, label: "01:28", title: "חלק 2: מקדש מעט והיררכיית בתי הכנסת" },
+            { time: 136, label: "02:16", title: "חלק 3: בית רבינו – נשיא הדור וכללות השכינה" },
+            { time: 192, label: "03:12", title: "חלק 4: 770 – המסע לאמריקה וסוד הגימטריא" },
+            { time: 269, label: "04:29", title: "חלק 5: הדרך לגאולה – הבית המשולש והשיבה לירושלים" }
+        ];
+
+        const FILES_LIBRARY = [
+            {
+                icon: "🎧",
+                type: "פודקאסט אודיו (M4A)",
+                title: "למה המקדש השלישי ינחת קודם בברוקלין?",
+                desc: "שיחת עומק מרתקת (12:30 דק') המפשטת את עומק הקונטרס עם דימויים מודרניים.",
+                actionLabel: "האזן עכשיו",
+                downloadName: "למה המקדש השלישי ינחת קודם בברוקלין.m4a",
+                downloadSrc: __MEDIA__["podcast1"],
+                onOpen: () => { switchMediaSubTab('podcasts'); playPodcast(0); }
+            },
+            {
+                icon: "🎙️",
+                type: "פודקאסט אודיו (M4A)",
+                title: "איך בתי הכנסת בגלות יעופו לירושלים?",
+                desc: "סקירה קצרה וקולחת (05:10 דק') על שגרירויות רוחניות, מגנט השכינה והפאזל בירושלים.",
+                actionLabel: "האזן עכשיו",
+                downloadName: "איך בתי הכנסת בגלות יעופו לירושלים.m4a",
+                downloadSrc: __MEDIA__["podcast2"],
+                onOpen: () => { switchMediaSubTab('podcasts'); playPodcast(1); }
+            },
+            {
+                icon: "🖼️",
+                type: "מצגת חזותית (14 שקפים)",
+                title: "קונטרס בית רבינו שבבבל: המדריך החזותי",
+                desc: "מצגת Architecture_of_Holiness המלאה עם תרשימים, מפות והשוואות – אות אחר אות.",
+                actionLabel: "פתח מצגת",
+                downloadName: null,
+                downloadSrc: null,
+                onOpen: () => { switchMediaSubTab('slides'); }
+            },
+            {
+                icon: "🎬",
+                type: "סרטון וידאו (MP4)",
+                title: "פיענוח קונטרס בית רבינו שבבבל",
+                desc: "סרטון סקירה מונפש (05:57 דק') המחולק ל-5 פרקים עם קריינות והמחשות.",
+                actionLabel: "צפה בסרטון",
+                downloadName: "פיענוח קונטרס בית רבינו שבבבל.mp4",
+                downloadSrc: __MEDIA__["explainer_video"],
+                onOpen: () => { switchMediaSubTab('video'); }
+            },
+            {
+                icon: "📜",
+                type: "טקסט וביאור אינטראקטיבי",
+                title: "קונטרס בית רבינו + ביאור 'למבקשי השם'",
+                desc: "8 סעיפי הקונטרס במלואם ב-3 מצבי קריאה, כולל תרשים גימטריא 770 ומקורות.",
+                actionLabel: "עבור למאמר",
+                downloadName: null,
+                downloadSrc: null,
+                onOpen: () => { switchTab('kuntres'); }
+            },
+            {
+                icon: "🎓",
+                type: "שיעור וסיכומים",
+                title: "שיעור פרשת פקודי, אוצר עיונים וכפתור ופרח",
+                desc: "8 פרקי שיעור מרתקים, 8 עיונים מעמיקים ומקבילות מתורת אדמו\"רי החסידות.",
+                actionLabel: "עבור לשיעור",
+                downloadName: null,
+                downloadSrc: null,
+                onOpen: () => { switchTab('shiur'); }
+            }
+        ];
+
+        const QUIZ_DATA = [
+            {
+                q: "מה פירוש השם הארמי של בית הכנסת בנהרדעא – \"שף ויתיב\"?",
+                options: ["בניין שלום ושלווה", "נסע (המקדש) והתיישב שם", "מקום תפילה לכהנים", "שער ירושלים שבבבל"],
+                correct: 1,
+                exp: "\"שף ויתיב\" פירושו נסע וישב – יכניה והחרש והמסגר לקחו אבנים ועפר מבית המקדש ובנו מהם בית כנסת בנהרדעא, כדי להמחיש שהמקדש עצמו יצא לגלות."
+            },
+            {
+                q: "כיצד מיישב הקונטרס את המחלוקת בין רבי יצחק (בתי כנסיות שבבבל) לרבי אלעזר (בית רבינו שבבבל)?",
+                options: ["הלכה כרבי אלעזר בלבד", "הם מדברים על תקופות שונות", "אינם חולקים: כל בית כנסת הוא מקדש מעט, ובית רבינו הוא העיקרי והשלם", "רבי יצחק מדבר על ארץ ישראל"],
+                correct: 2,
+                exp: "לפי הקונטרס, כל בתי הכנסת ובתי המדרש הם \"מקדש מעט\" (כמו סניפים), אך עיקר ושלימות העניין והשראת כללות השכינה הם ב\"בית רבינו\" (המטה הראשי)."
+            },
+            {
+                q: "מהי הגימטריא הכפולה של המספר 770 המובאת בסעיף ז' בקונטרס?",
+                options: ["\"פרצת\" ו\"בית משיח\"", "\"מקדש מעט\" ו\"שכינה\"", "\"ירושלים\" ו\"תלפיות\"", "\"עשה כאן\" ו\"גאולה\""],
+                correct: 0,
+                exp: "770 הוא בגימטריא \"פרצת\" (פ=80, ר=200, צ=90, ת=400) וגם \"בית משיח\" (2+10+400+40+300+10+8 = 770)."
+            },
+            {
+                q: "לפי סעיף ד' בקונטרס, היכן יתגלה בית המקדש השלישי תחילה ברגע הגאולה?",
+                options: ["ישירות בהר הבית בלבד", "בטבריה במקום הסנהדרין", "תחילה ב\"בית רבינו שבבבל\" (770), ומשם יועתק לירושלים", "במערת המכפלה בחברון"],
+                correct: 2,
+                exp: "מכיוון שנאמר \"ושב ה' אלקיך\" (ולא \"והשיב\"), הקב\"ה שב עמנו ממקום הגלות – ולכן המקדש השלישי מתגלה תחילה ב\"בית רבינו שבבבל\" ומשם עובר לירושלים."
+            },
+            {
+                q: "איזה משל מהלכות שבת הובא בשיעור פרשת פקודי כדי ליישב את הקשר לכותל המערבי?",
+                options: ["הדלקת נר שבת בחומץ", "הוצאת חפץ מרשות לרשות כשהוא קשור בחוט שבידו", "בניית אוהל עראי", "תחום שבת של אלפיים אמה"],
+                correct: 1,
+                exp: "כמו חפץ שמוציאים החוצה אבל נשאר קשור בחוט ביד הבעלים (\"אל-חוטי\"), כך המקדש בגלות קשור תמיד לכותל המערבי שממנו לא זזה שכינה מעולם."
+            },
+            {
+                q: "מדוע מכונה 770 בסעיף ח' בשם \"בית משולש\"?",
+                options: ["כי יש בו 3 קומות", "כי הוא כולל בית כנסת (תפילה), בית מדרש (תורה) ובית מעשים טובים (גמ\"ח)", "כי נבנה ב-3 שלבים", "על שם שלושת האבות"],
+                correct: 1,
+                exp: "בדומה למקדש השלישי והמשולש (הכולל המשכן, בית ראשון ובית שני), גם 770 הוא \"בית משולש\" המאחד תורה, תפילה וגמילות חסדים."
+            },
+            {
+                q: "בפודקאסט \"למה המקדש השלישי ינחת קודם בברוקלין\", למה מדומים המעשים הטובים שאנו עושים בביתנו הפרטי?",
+                options: ["לכרטיס רכבת", "לאבני לגו שמחכות להרכבה במקדש השלישי", "לנרות שבת", "למפת דרכים"],
+                correct: 1,
+                exp: "כל מעשה טוב, תפילה או לימוד בבית הפרטי מטביע קדושה בקירות והופך אותם ל\"אבני לגו\" שייעקרו ויתחברו למבנה המקדש השלישי."
+            },
+            {
+                q: "מהו ה\"עילוי\" המיוחד של פרשת פקודי ביחס לפרשת ויקהל, כפי שהוסבר בשיעור?",
+                options: ["פקודי עוסקת בכלל ישראל כגוף אחד", "פקודי (מניין) מדגישה את המקום האינדיבידואלי של כל יהודי ובית הכנסת שלו בתוך המקדש", "פקודי נאמרה רק ללויים", "פקודי עוסקת רק בכלי המקדש"],
+                correct: 1,
+                exp: "בניגוד ל\"ויקהל\" הכללי, \"פקודי\" מדגיש את הפרט – ובזכות חיבור כל בתי הכנסיות למקדש העתיד, לכל יהודי תהיה שייכות אישית ובית כנסת משלו במכלול המקדש."
+            }
+        ];
+
+        // =========================================================================
+        // 2. ORIGINAL CONTENT REPOSITORY (100% Preserved)
+        // =========================================================================
+        const TIMELINE_DATA = [
+            { id: 1, shortTitle: "המשכן במדבר", era: "כ\"ג באדר – ר\"ח ניסן", title: "הקמת המשכן במדבר סיני", desc: "חצי שנה לאחר יציאת מצרים החלו ההכנות למשכן והושלמו בחודש כסלו. מכ\"ג באדר עד כ\"ט באדר (שבעת ימי המילואים) הקים משה רבינו ופירק את המשכן בכל יום. ביום השמיני – ראש חודש ניסן – הוקם המשכן סופית, וליווה את עם ישראל במשך 40 שנה במסעותיו במדבר." },
+            { id: 2, shortTitle: "גלגל, שילה, נוב וגבעון", era: "כ-500 שנה בארץ ישראל", title: "תחנות המשכן בארץ ישראל", desc: "עם הכניסה לארץ ישראל עמד המשכן בגלגל, ולאחר מכן בשילה במשך 369 שנה (שם כבר היו קירות אבן ומעליהם יריעות המשכן), ובהמשך בנוב ובגבעון. בסך הכל ליווה המשכן את ישראל למעלה מ-500 שנה מאז יציאת מצרים." },
+            { id: 3, shortTitle: "בית המקדש הראשון", era: "410 שנה בירושלים", title: "בניית בית הבחירה בירושלים", desc: "דוד המלך הכין את כל החומרים והביא את ארון הקודש לירושלים, ובנו שלמה המלך בנה את בית המקדש הראשון בהר הבית. השכינה שרתה והתגלתה בו בגלוי במשך 410 שנים." },
+            { id: 4, shortTitle: "שף ויתיב והוצל", era: "גלות בבל", title: "גלות השכינה לבבל – \"שף ויתיב\" בנהרדעא", desc: "עוד לפני החורבן גלה המלך יכניה (כוניה) יחד עם גדולי התורה (\"החרש והמסגר\") לבבל. הם לקחו עמם אבנים ועפר מבית המקדש לקיים \"כי רצו עבדיך את אבניה ואת עפרה יחוננו\", ובנו בנהרדעא את בית הכנסת \"שף ויתיב\" – שנסע מקדש וישב שם. עליו ועל בית הכנסת שבהוצל אמרו חז\"ל ששם שרתה השכינה בגלות בבל." },
+            { id: 5, shortTitle: "ליובאוויטש, ריגה ופולין", era: "מרכז תורת החסידות", title: "נשיאי חב\"ד והפצת המעיינות", desc: "בדורות האחרונים היה המרכז בליובאוויטש (\"ליובאוויטש הוא ירושלים שלנו, ובית הכנסת אשר כ\"ק אדמו\"ר מתפלל בו הוא בית המקדש שלנו\"). בעקבות מאורעות הזמן עבר מרכז ההנהגה של כ\"ק אדמו\"ר הריי\"צ מרוסיה לריגה שבלטביה ומשם לפולין." },
+            { id: 6, shortTitle: "גלות אמריקה – 770", era: "משנת ת\"ש • הדור השביעי", title: "בית רבינו שבבבל (770) בחצי הכדור התחתון", desc: "בשנת ת\"ש נקבע מקומו של \"בית רבינו\" ב-770 איסטרן פארקוויי, ברוקלין, ניו יורק – בחצי הכדור התחתון בו נמצאים רוב מניין ובניין של בני ישראל. ממנו יוצאת תורה ואורה לכל קצווי תבל באופן של \"פרצת\" (=770), להעלות את המקום התחתון ביותר ולהפוך את העולם כולו לארץ ישראל." },
+            { id: 7, shortTitle: "המקדש השלישי וירושלים", era: "הגאולה האמיתית והשלימה", title: "התגלות המקדש ב-770 ושיבתו לירושלים", desc: "בזמן הגאולה יתגלה וירד בית המקדש השלישי והמשולש מן השמים תחילה ב\"בית רבינו שבבבל\" (770), ומשם ייעקר וישוב לירושלים יחד עם הקב\"ה ובני ישראל, ואליו יתחברו פיזית כל בתי הכנסיות ובתי המדרשות שבעולם (\"כעיר שחוברה לה יחדיו\")." }
+        ];
+
+        const KUNTRES_SECTIONS = [
+            {
+                id: "sec-1", letter: "א'", title: "מקדש מעט ובית רבינו שבבבל", slideIndex: 2,
+                originalHtml: `על הפסוק <span class="kuntres-phrase" data-note="s1-n1">"ואהי להם למקדש מעט בארצות אשר באו שם"</span> – שגם בחוץ לארץ ("בארצות אשר באו שם"), במקום ובזמן הגלות, ישנו מעין ודוגמת "המקדש הגדול אשר בירושלים", עד שהוא נקרא <span class="kuntres-phrase" data-note="s1-n2">"תניין (שני) לבית מקדשא"</span> – איתא בגמרא (מגילה כט, א): "אמר רבי יצחק אלו בתי כנסיות ובתי מדרשות שבבבל, ורבי אלעזר אמר זה בית רבינו שבבבל". ויש לומר, <span class="kuntres-phrase" data-note="s1-n3">שרבי יצחק ורבי אלעזר לא פליגי</span>, היינו, שגם לדעת רבי אלעזר נקראים כל בתי כנסיות ובתי מדרשות שבבבל "מקדש מעט", וגם לדעת רבי יצחק עיקר ושלימות הענין ד"מקדש מעט" הוא ב"בית רבינו"... שמיום שחרב בית המקדש <span class="kuntres-phrase" data-note="s1-n4">אין לו להקב"ה בעולמו אלא ארבע אמות של הלכה</span>.`,
+                interwovenHtml: `<strong>על הפסוק "ואהי להם למקדש מעט בארצות אשר באו שם" –</strong> שפירושו הוא <strong>שגם בחוץ לארץ ("בארצות אשר באו שם"), במקום ובזמן הגלות, ישנו</strong> מקום הנקרא בשם "<strong>מקדש מעט</strong>", והוא <strong>מעין ודוגמת "המקדש הגדול אשר בירושלים"</strong>, עד שהוא נקרא "<strong>תניין (שני) לבית מקדשא</strong>" – <strong>איתא בגמרא: "אמר רבי יצחק</strong> ש'מקדש מעט' זה <strong>אלו בתי כנסיות ובתי מדרשות שבבבל, ורבי אלעזר אמר זה בית רבינו שבבבל".</strong> ומבאר שבאמת אין ביניהם מחלוקת: <strong>ויש לומר, שרבי יצחק ורבי אלעזר לא פליגי, היינו, שגם לדעת רבי אלעזר,</strong> שסובר ש"ואהי להם למקדש מעט" הוא על בית רבינו, <strong>נקראים כל בתי כנסיות ובתי מדרשות שבבבל</strong> בשם "<strong>מקדש מעט</strong>", <strong>וגם לדעת רבי יצחק,</strong> שסובר שמדובר על בתי הכנסיות שבבבל, <strong>עיקר ושלימות הענין ד"מקדש מעט" הוא</strong> נמצא <strong>ב"בית רבינו"</strong>... כי <strong>מיום שחרב בית המקדש אין לו להקב"ה בעולמו אלא ארבע אמות</strong> שעוסקים בהם בעניינים <strong>של הלכה</strong> – ומפרש המהרש"א שבזמן שבית המקדש קיים הייתה שם לשכת הגזית שמשם יוצאת הלכה פסוקה, ועכשיו שחרב המקדש אותן ד' אמות של הלכה הן במקום הקבוע שממנו יוצאת הוראה לאנשי העיר – שזהו עניינו של "בית רבינו".`,
+                defaultNote: { title: "ביאור סעיף א' – מקדש מעט ובית רבינו", explanation: "הקונטרס פותח בפסוק ביחזקאל (יא, טז) המבטיח שגם בגלות יש המשכיות לבית המקדש – \"מקדש מעט\". הגמרא במגילה (כט, א) מביאה שתי דעות: בתי כנסיות ובתי מדרשות שבבבל (רבי יצחק) ובית רבינו שבבבל (רבי אלעזר). הרבי מבאר שאין כאן מחלוקת: כל בית כנסת הוא מקדש מעט, אך עיקר ושלימות העניין הוא ב\"בית רבינו\", שממנו יוצאת הוראה לכלל ישראל בדומה ללשכת הגזית.", sources: "יחזקאל יא, טז • תרגום יונתן ורש\"י • מגילה כט, א • ברכות ח, א • חידושי אגדות מהרש\"א.", shiurAngle: "בשיעור לפרשת פקודי הודגש ששאלתנו היום – מה לנו ולפרטי המשכן לאחר החורבן – נענית בסוגיה זו במסכת מגילה (הקשורה לחודש אדר ופורים): מעולם לא פסקה השייכות שלנו למצוות המקדש." },
+                notes: {
+                    "s1-n1": { title: "\"ואהי להם למקדש מעט בארצות אשר באו שם\"", explanation: "נבואת יחזקאל בעת גלות בבל: אף שבית המקדש חרב, הקב\"ה מעניק לישראל המשכיות רוחנית וגשמית בגלות – מעין ודוגמת המקדש הגדול שבירושלים.", sources: "יחזקאל יא, טז • מצודת דוד על הפסוק.", shiurAngle: "בית המקדש לא התבטל לגמרי חס ושלום, אלא קיבל המשכיות זמנית בגלות." },
+                    "s1-n2": { title: "\"תניין (שני) לבית מקדשא\"", explanation: "תרגום יונתן ורש\"י מתרגמים \"מקדש מעט\" כמקדש שני בדרגתו לבית המקדש שבירושלים – מקום מוחשי שבו שורה השכינה.", sources: "תרגום יונתן ורש\"י ליחזקאל יא, טז." },
+                    "s1-n3": { title: "\"רבי יצחק ורבי אלעזר לא פליגי\"", explanation: "שתי הדעות משלימות זו את זו: כל בתי הכנסת ובתי המדרש בגלות הם \"מקדש מעט\", אבל המוקד העיקרי והשלם ביותר של השראת השכינה בגלות הוא \"בית רבינו\" (בית המדרש של רב / נשיא הדור).", sources: "מגילה כט, א • רש\"י ד\"ה בית רבינו (רב)." },
+                    "s1-n4": { title: "\"ארבע אמות של הלכה\"", explanation: "מבאר המהרש\"א: בזמן המקדש הייתה לשכת הגזית שממנה יצאה הלכה פסוקה ע\"י הסנהדרין ועמהם שרתה השכינה. לאחר החורבן, \"ד' אמות של הלכה\" הן המקום הקבוע שממנו יוצאת הוראה לאנשי העיר – \"בית רבינו\" – ולכן גם התפילה היא דווקא במקום הלימוד.", sources: "ברכות ח, א • חידושי אגדות מהרש\"א למגילה וברכות." }
+                }
+            },
+            {
+                id: "sec-2", letter: "ב'", title: "גלות השכינה: \"שף ויתיב\" והוצל", slideIndex: 3,
+                originalHtml: `<span class="kuntres-phrase" data-note="s2-n1">בוא וראה כמה חביבין ישראל לפני הקב"ה שבכל מקום שגלו שכינה עמהן</span>... בבבל היכא? אמר אביי בבי כנישתא דהוצל <span class="kuntres-phrase" data-note="s2-n2">ובבי כנישתא דשף ויתיב בנהרדעא</span>. ולא תימא הכא והכא אלא <span class="kuntres-phrase" data-note="s2-n3">זימנין הכא וזימנין הכא</span>.`,
+                interwovenHtml: `אומר רבי שמעון בר יוחאי: <strong>בוא וראה כמה חביבין ישראל לפני הקב"ה שבכל מקום שגלו שכינה עמהן</strong> – גלו למצרים שכינה עמהן, גלו לבבל שכינה עמהן. ושואלת הגמרא: <strong>בבבל היכא</strong> (היכן שורה השכינה בבבל)? <strong>אמר אביי: בבי כנישתא דהוצל ובבי כנישתא דשף ויתיב בנהרדעא</strong> – בית הכנסת שבנו יכניה וסיעתו (החרש והמסגר) מאבנים ועפר שהביאו עמהם מבית המקדש, שפירושו "שנסע מקדש וישב שם". <strong>ולא תימא הכא והכא</strong> (שמתפצלת לשניהם יחד), <strong>אלא זימנין הכא וזימנין הכא</strong> (לפעמים כאן ולפעמים כאן).`,
+                defaultNote: { title: "ביאור סעיף ב' – גלות השכינה ובית הכנסת \"שף ויתיב\"", explanation: "כאשר עם ישראל יוצאים לגלות, השכינה עצמה גולה עמהם, וכיוון שמקום השכינה הוא במקדש – גם המקדש עצמו כביכול נודד ויושב בבבל. בית הכנסת \"שף ויתיב\" בנהרדעא נבנה מאבני ועפר בית המקדש שהביאו יכניה והחרש והמסגר, וממחיש שנסע המקדש והתיישב שם.", sources: "מגילה כט, א • רש\"י וערוך שם • רש\"י ר\"ה כד, ב • רמב\"ן במלחמות ספ\"ד דכתובות.", shiurAngle: "בשיעור הוסבר כיצד זה מסתדר עם \"מעולם לא זזה שכינה מהכותל המערבי\": על פי משל מהלכות שבת – הוצאת חפץ כשקשור אליו חוט שניתן למשוך אותו חזרה. כך המקדש בגלות קשור ב\"חוט אל-חוטי\" תמידי לכותל המערבי!" },
+                notes: {
+                    "s2-n1": { title: "\"בכל מקום שגלו שכינה עמהן\"", explanation: "הגלות אינה חלילה גירוש מאת הקב\"ה; אדרבה, הקב\"ה בעצמו יורד לגלות יחד עם בני ישראל.", sources: "מגילה כט, א." },
+                    "s2-n2": { title: "\"בי כנישתא דשף ויתיב בנהרדעא\"", explanation: "בנאה יכניה וסיעתו מאבנים ועפר שהביאו מבית המקדש לקיים \"כי רצו עבדיך את אבניה ואת עפרה יחוננו\". הערוך מפרש \"שף ויתיב\" – שנסע מקדש וישב שם. והרמב\"ן במלחמות מציין ששם היה עיקר מרכז התורה.", sources: "רש\"י מגילה כט, א • ערוך ערך שף • רמב\"ן מלחמות כתובות." },
+                    "s2-n3": { title: "\"זימנין הכא וזימנין הכא\"", explanation: "בניגוד לבית המקדש בירושלים שהוא קבוע במקום אחד, בגלות השכינה עוברת ממקום למקום לפי העניין, אך בכל עת יש מוקד עיקרי אחד.", sources: "מגילה כט, א • לקוטי לוי\"צ לזח\"ג ע' רסב.", shiurAngle: "בשיעור הובא ההסבר הקבלי: בגלות אין עדיין איחוד מושלם בין ירושלים של מעלה לירושלים של מטה (\"ייחוד עליון\" ו\"ייחוד תחתון\"), ולכן השראת השכינה היא באופן חלקי של \"לפעמים פה ולפעמים פה\"." }
+                }
+            },
+            {
+                id: "sec-3", letter: "ג'", title: "חיבור בתי הכנסיות לבית המקדש השלישי", slideIndex: 4,
+                originalHtml: `לאחרי ש"עתידין להגאל", "תחזור גילוי שכינה לירושלים ולא תשאר שם במקום שגלו ישראל כבר", היינו שלא תהיה השראת השכינה במקום בחוץ לארץ שעליו עמד ה"מקדש מעט", כיון <span class="kuntres-phrase" data-note="s3-n1">שה"מקדש מעט" יעקר ממקום זה ויקבע בארץ ישראל</span>, למקדש הגדול שבירושלים. ולכן "אמרו במדרש לעתיד לבוא יהיה בית המקדש גדול כירושלים שבעולם הזה... לפי שבירושלים הבנויה לעתיד יהיה חוברה לה למקדש יחדיו כל מקומות של בתי כנסיות שהיו בעולם הזה"... <span class="kuntres-phrase" data-note="s3-n2">"והביאותים אל הר קדשי ושמחתים בבית תפילתי גו' יקרא לכל העמים"</span>... נמצא עתה בגלות <span class="kuntres-phrase" data-note="s3-n3">בית הכנסת הרי הוא מקום המקדש גופיה דלעתיד</span>. וחיבור הבתי כנסיות לבית המקדש דלעתיד יהיה בהתאם ולפי ערך חילוקי הדרגות שביניהם – שבתי כנסיות המיוחדים ("בי כנישתא דהוצל ובי כנישתא דשף ויתיב בנהרדעא", "בית רבינו שבבבל") <span class="kuntres-phrase" data-note="s3-n4">יהיו קודמים בהחיבור לבית המקדש, מחוברים ממש ללא הפסק ביניהם</span>, ועל ידם ובאמצעותם יהיו מחוברים כל שאר בתי כנסיות שבארץ העמים.`,
+                interwovenHtml: `<strong>לאחרי ש"עתידין להגאל",</strong> שוב לא תהיה השכינה בארצות הגלות, אלא "<strong>תחזור גילוי שכינה לירושלים ולא תשאר שם במקום שגלו ישראל כבר</strong>", <strong>היינו שלא תהיה</strong> שוב <strong>השראת השכינה במקום בחוץ לארץ שעליו עמד ה"מקדש מעט", כיון</strong> שאותו <strong>ה"מקדש מעט"</strong> לא יעמוד שם אלא <strong>יעקר ממקום זה ויקבע בארץ ישראל,</strong> בצמוד <strong>למקדש הגדול שבירושלים.</strong> <strong>ולכן "אמרו במדרש לעתיד לבוא יהיה בית המקדש גדול כירושלים שבעולם הזה... לפי שבירושלים הבנויה לעתיד יהיה חוברה לה למקדש יחדיו כל מקומות של בתי כנסיות שהיו בעולם הזה"</strong>. וכפי שמרומז בפסוק "<strong>והביאותים אל הר קדשי ושמחתים בבית תפילתי גו' יקרא לכל העמים</strong>" – שבעולם הזה (בגלות) הוא נקרא לכל העמים כי בתי הכנסיות נמצאים בארץ העמים, ולעתיד יתחברו לבית המקדש. אם כן – "<strong>נמצא עתה בגלות... בית הכנסת הרי הוא מקום המקדש גופיה דלעתיד</strong>". וחיבורם יהיה <strong>בהתאם ולפי ערך חילוקי הדרגות שביניהם – שבתי כנסיות המיוחדים... ("בית רבינו שבבבל") יהיו קודמים בהחיבור לבית המקדש,</strong> נוגעים ודבוקים בו ללא הפסק ביניהם, <strong>ועל ידם ובאמצעותם יהיו מחוברים לבית המקדש כל שאר בתי כנסיות שבארץ העמים.</strong>`,
+                defaultNote: { title: "ביאור סעיף ג' – מעלת בית הכנסת כחלק מבית המקדש השלישי", explanation: "כאן מתחדשת מעלה עצומה: בית הכנסת בגלות אינו רק \"תחליף זמני\" לבית המקדש שחרב, אלא הוא עצמו חלק פיזי מבית המקדש השלישי העתיד להיבנות! לעתיד לבוא ייעקרו כל בתי הכנסיות ויתחברו לבית המקדש במעגלים – כאשר \"בית רבינו שבבבל\" יהיה דבוק ממש לקיר בית המקדש ללא הפסק.", sources: "מגילה כט, א • חדא\"ג מהרש\"א שם • תוספות מגילה כח, ב (על תנאי הן עשויין) • ישעיה נו, ז.", shiurAngle: "בשיעור קושר הדבר לפרשת \"פקודי\" (מניין הפרט, בניגוד ל\"ויקהל\" הכללי): בזכות חיבור בתי הכנסיות, לכל יהודי תהיה שייכות אישית ובית כנסת משלו בתוך מכלול בית המקדש השלישי! (ואפילו ביתו הפרטי של יהודי שבו תורה, תפילה וגמ\"ח)." },
+                notes: {
+                    "s3-n1": { title: "\"יעקר ממקום זה ויקבע בארץ ישראל\"", explanation: "לכן פסקו התוספות (מגילה כח, ב) ש\"בתי כנסיות שבבבל על תנאי הן עשויין\", כי לעת בוא גואל תפקע קדושת המקום בחו\"ל כיוון שהבית עצמו ייעקר לירושלים.", sources: "תוד\"ה בתי כנסיות, מגילה כח, ב." },
+                    "s3-n2": { title: "\"בית תפלתי יקרא לכל העמים\"", explanation: "מבאר המהרש\"א: מדוע בית המקדש העתידי מכונה \"לכל העמים\"? כי בזמן הגלות חלקיו (בתי הכנסת) פזורים בכל ארצות העמים, ולעתיד הם מתקבצים ומתחברים אליו.", sources: "ישעיה נו, ז • חדא\"ג מהרש\"א מגילה כט, א." },
+                    "s3-n3": { title: "\"מקום המקדש גופיה דלעתיד\"", explanation: "כשאנו יושבים היום בבית הכנסת, ובפרט ב\"בית רבינו שבבבל\", אנו נמצאים כבר עכשיו בתוך המבנה הפיזי של בית המקדש השלישי!", sources: "חדא\"ג מהרש\"א מגילה כט, א." },
+                    "s3-n4": { title: "\"מחוברים ממש ללא הפסק ביניהם\"", explanation: "הסדר בגאולה הוא לפי דרגת הקדושה: בתי הכנסת המרכזיים (נהרדעא, הוצל, בית רבינו שבבבל) יהיו בקיר משותף וצמוד ישירות למקדש, ושאר בתי הכנסיות במעגלים סביבם.", sources: "קונטרס בית רבינו סעיף ג' והערה 27." }
+                }
+            },
+            {
+                id: "sec-4", letter: "ד'", title: "התגלות המקדש תחילה בבית רבינו (\"ושב\" ולא \"והשיב\")", slideIndex: 5,
+                originalHtml: `ויתירה מזה יש לומר – שהמקדש דלעתיד (ש"בנוי ומשוכלל יגלה ויבוא מן השמים") <span class="kuntres-phrase" data-note="s4-n1">יתגלה תחילה בהמקום "שנסע מקדש וישב שם" בזמן הגלות ("בית רבינו שבבבל")</span>, ומשם יועתק למקומו בירושלים... שנאמר <span class="kuntres-phrase" data-note="s4-n2">"ושב ה' אלקיך את שבותך", והשיב לא נאמר אלא ושב</span>, מלמד שהקב"ה שב עמהן ("את שבותך" כמו עם שבותך) מבין הגליות... וכן ברמב"ם <span class="kuntres-phrase" data-note="s4-n3">"ובנה מקדש במקומו"</span> – בונה מלך המשיח מקדש (מעט) שהוא מעין ודוגמת המקדש שבירושלים בתור הכנה למקדש העתיד, שיתגלה תחילה שם, ומשם ישוב (עם הקב"ה ובני ישראל) לירושלים.`,
+                interwovenHtml: `<strong>ויתירה מזה יש לומר – שהמקדש דלעתיד (ש"בנוי ומשוכלל יגלה ויבוא מן השמים")</strong> לא ירד ישירות בירושלים, אלא <strong>יתגלה תחילה בהמקום "שנסע מקדש וישב שם" בזמן הגלות ("בית רבינו שבבבל"),</strong> המקום בו שורה השכינה בזמן הגלות, <strong>ומשם יועתק למקומו בירושלים</strong> ביחד עם "בית רבינו שבבבל": כפי שמבואר בהמשך הסוגיא ש"<strong>אף כשהן נגאלין שכינה עמהן, שנאמר ושב ה' אלקיך את שבותך, והשיב לא נאמר אלא ושב,</strong> שהמשמעות היא שהקב"ה שב בעצמו – <strong>מלמד שהקב"ה שב עמהן ("את שבותך" כמו עם שבותך) מבין הגליות</strong>". ועל דרך דברי הרמב"ם בסוף הלכות מלכים "<strong>ובנה מקדש במקומו</strong>" – עוד בזמן הגלות, במקומו של מלך המשיח, <strong>בונה מלך המשיח</strong> בית <strong>מקדש (מעט) שהוא מעין ודוגמת המקדש שבירושלים, בתור הכנה</strong> לבניית בית <strong>המקדש העתיד, שיתגלה תחילה שם, ומשם ישוב (</strong>יחד <strong>עם הקב"ה ובני ישראל) לירושלים.</strong>`,
+                defaultNote: { title: "ביאור סעיף ד' – המקדש יורד תחילה בבית רבינו שבבבל", explanation: "כיוון שהקב\"ה בעצמו שב עמנו מהגלות (\"ושב\" ולא \"והשיב\"), כך גם בית המקדש השלישי ירד מן השמים תחילה ב\"בית רבינו שבבבל\" – המקום שבו שורה השכינה ברגע האחרון של הגלות – ומשם יועתק לירושלים. בדומה לסנהדרין שעתידים לחזור תחילה לטבריה ומשם למקדש.", sources: "דברים ל, ג • מגילה כט, א • רמב\"ם הל' סנהדרין ספי\"ד • רמב\"ם הל' מלכים ספי\"א • ילקוט שמעוני ישעיה תצט.", shiurAngle: "בשיעור הוסבר כיצד הדבר מתבטא ב-770: הרבי יזם הרחבה והנחת אבן פינה ב-770 והרים את האבן הכבדה בעצמו בגיל כ-90 כהכנה ישירה לירידת בית המקדש השלישי." },
+                notes: {
+                    "s4-n1": { title: "\"יתגלה תחילה... ומשם יועתק לירושלים\"", explanation: "כשם שהסנהדרין עתידים לחזור תחילה לטבריה (מקומם האחרון בגלות) ומשם לעבור ללשכת הגזית בירושלים (רמב\"ם סנהדרין פי\"ד), כך בית המקדש יתגלה תחילה במקומו האחרון בגלות ומשם ישוב לירושלים.", sources: "רמב\"ם הל' סנהדרין ספי\"ד." },
+                    "s4-n2": { title: "\"והשיב לא נאמר אלא ושב\"", explanation: "הקב\"ה כביכול הכתיב גאולה לעצמו: כיוון שגלה עם ישראל, הוא בעצמו חוזר עמהם ממקום הגלות לירושלים.", sources: "מגילה כט, א • דברים ל, ג." },
+                    "s4-n3": { title: "\"ובנה מקדש במקומו\" (דיוק ברמב\"ם)", explanation: "בתחילת פרק י\"א בהלכות מלכים כותב הרמב\"ם \"בונה המקדש\" סתם, ואילו בסיומו (כסימן למשיח) כותב \"ובנה מקדש במקומו\" – לרמז שעוד במקומו בגלות בונה מלך המשיח מקדש מעט כהכנה. וכן במדרש: משיח עומד על גג בית המקדש (מקדש מעט) ומשמיע \"ענוים הגיע זמן גאולתכם\".", sources: "רמב\"ם הל' מלכים פי\"א • ילקו\"ש ישעיה תצט." }
+                }
+            },
+            {
+                id: "sec-5", letter: "ה'", title: "\"הנשיא הוא הכל\" ו\"עשה כאן ארץ ישראל\"", slideIndex: 6,
+                originalHtml: `ויש להוסיף בביאור העילוי ד"בית רבינו שבבבל" – שמעלתו היא גם מצד היותו "הבית של רבינו" (נשיא הדור, רבן של כל בני הגולה, <span class="kuntres-phrase" data-note="s5-n1">ש"הנשיא הוא הכל"</span>). עיקר הענין דהשראת השכינה בבית המקדש היא בישראל ("ישראל וקודשא בריך הוא כולא חד"), <span class="kuntres-phrase" data-note="s5-n2">"ועשו לי מקדש ושכנתי בתוכם" – בתוכו לא נאמר אלא בתוכם</span>... ובבתי כנסיות מתאספים עשרה מישראל, אבל בבית רבינו שבבבל ("הנשיא הוא הכל") מתגלה כללות השכינה. וכן הנשיא שבדור הוא <span class="kuntres-phrase" data-note="s5-n3">המשיח שבדור ("אי מן חייא הוא כגון רבינו הקדוש")</span>. ועיקר ענינו של "בית רבינו שבבבל" הוא הגאולה מבבל – הנתינת כח לעשות מבבל (חוץ לארץ) ארץ ישראל (<span class="kuntres-phrase" data-note="s5-n4">"עשה כאן ארץ ישראל"</span>), ולזרז "עתידה ארץ ישראל שתתפשט בכל הארצות" ו"עתידה ירושלים שתתפשט בכל ארץ ישראל".`,
+                interwovenHtml: `<strong>ויש להוסיף בביאור העילוי ד"בית רבינו שבבבל"</strong> שבגללו שורה בו השכינה בגלות – <strong>שמעלתו היא גם מצד היותו "הבית של רבינו" (נשיא הדור, רבן של כל בני הגולה, ש"הנשיא הוא הכל")</strong>: <strong>עיקר הענין דהשראת השכינה בבית המקדש היא</strong> בגלל בני <strong>ישראל ("ישראל וקודשא בריך הוא כולא חד"), כמו שכתוב "ועשו לי מקדש ושכנתי בתוכם" – בתוכו לא נאמר אלא בתוכם</strong>. בבית המקדש התאספו כל ישראל ולכן התגלתה בו כללות השכינה ("כנסת ישראל"), משא"כ בבתי כנסיות שמתאספים עשרה שורה רק חלק מהשכינה; אך בבית רבינו שבבבל – ש"הנשיא הוא הכל" – מתגלה כללות השכינה! וכן נשיא הדור הוא <strong>המשיח שבדור</strong> (כדברי הגמרא: "אי מן חייא הוא כגון רבינו הקדוש"). <strong>ומזה מובן שעיקר ענינו של "בית רבינו שבבבל" הוא הגאולה מבבל, על ידי</strong> הנתינת כח <strong>לעשות מבבל (חוץ לארץ) ארץ ישראל</strong>, כפתגם אדמו"ר הצמח צדק "<strong>עשה כאן ארץ ישראל</strong>", ובזה ממהרים קיום הייעוד "<strong>עתידה ארץ ישראל שתתפשט בכל הארצות</strong>" ו"<strong>עתידה ירושלים שתתפשט בכל ארץ ישראל</strong>".`,
+                defaultNote: { title: "ביאור סעיף ה' – מעלת נשיא הדור והפיכת חו\"ל לארץ ישראל", explanation: "הסיבה ש\"בית רבינו\" שווה לכלל ישראל היא הכלל ש\"הנשיא הוא הכל\" – נשמתו היא בחינת \"היחידה הכללית\" הכוללת את ניצוצי משיח שבכל יהודי. תפקידו של בית רבינו הוא לתת כוח לכל יהודי להחדיר קדושה בארץ העמים (\"עשה כאן ארץ ישראל\") עד שארץ ישראל תתפשט בכל הארצות.", sources: "שמות כה, ח • רש\"י במדבר כא, כא • סנהדרין צח, ב • שו\"ת חתם סופר חו\"מ סצ\"ח • אג\"ק אדמו\"ר מהוריי\"צ ח\"א תפה • לקו\"ת מסעי פט, ב." },
+                notes: {
+                    "s5-n1": { title: "\"הנשיא הוא הכל\"", explanation: "רש\"י בחומש במדבר (כא, כא): \"משה הוא ישראל וישראל הם משה... כי הנשיא הוא הכל\". לכן ביתו של הנשיא כולל בתוכו את כל בני ישראל ומקבל את השראת כללות השכינה.", sources: "רש\"י במדבר כא, כא." },
+                    "s5-n2": { title: "\"ושכנתי בתוכם – בתוכו לא נאמר\"", explanation: "עיקר התגלות השכינה אינו באבנים ובעצים, אלא בתוך לבבותיהם ונשמותיהם של בני ישראל המתאספים במקום.", sources: "שמות כה, ח • אלשיך ושל\"ה.", shiurAngle: "בשיעור הוזכר שבמשכן נוצר החיבור בין הקב\"ה לנשמות ישראל, ולכן עיקר השכינה היא בתוכנו – אך זקוקה למקום הגשמי כדי להתגלות בפועל." },
+                    "s5-n3": { title: "\"המשיח שבדור – היחידה הכללית\"", explanation: "בכל יהודי יש ניצוץ משיח (\"יחידה פרטית\"), ונשמת נשיא הדור היא \"היחידה הכללית\" הכוללת את כל הניצוצות – ולכן בכל דור יש מי שראוי להיות משיח, והוא נשיא הדור.", sources: "סנהדרין צח, ב • שו\"ת חתם סופר חו\"מ סצ\"ח • מאור עיניים פנחס." },
+                    "s5-n4": { title: "\"עשה כאן ארץ ישראל\"", explanation: "תשובת אדמו\"ר הצמח צדק לחסיד שביקש לעלות לארץ ישראל: להפוך את מקום הגלות לארץ ישראל ע\"י תורה, תפילה וגמילות חסדים, ובזה לפעול את התפשטות ארץ ישראל בכל העולם.", sources: "אג\"ק אדמו\"ר מהוריי\"צ ח\"א תפה • לקו\"ת מסעי פט, ב." }
+                }
+            },
+            {
+                id: "sec-6", letter: "ו'", title: "מליובאוויטש לגלות אמריקה (חצי הכדור התחתון)", slideIndex: 7,
+                originalHtml: `בגלות ליובאוויטש – לעיר ריגה שבלטביא ואחר כך לפולין, ועד לגלות אמריקא, ובאמריקא גופא עד להמקום הקבוע ד"בית רבינו", המרכז של ליובאוויטש במשך עשר שנים האחרונות דכ"ק מורי וחמי אדמו"ר נשיא דורנו (ת"ש–תש"י), וגם לאחרי הסתלקותו <span class="kuntres-phrase" data-note="s6-n1">קדושה לא זזה ממקומה, "מעלין בקודש", "מוסיף והולך"</span>. ובדורנו נמצאים <span class="kuntres-phrase" data-note="s6-n2">רוב מנין ורוב בנין דבני ישראל בגלות אמריקא</span>... וזהו בדור האחרון של הגלות והדור הראשון של הגאולה, שבו מסיימים ומשלימים את העבודה גם במקום היותר תחתון דארץ העמים – <span class="kuntres-phrase" data-note="s6-n3">חצי כדור התחתון (שבו לא היה מתן תורה)</span>, אשר על ידי העלאת המקום היותר תחתון מעלים את כל שאר המקומות, ועל ידי <span class="kuntres-phrase" data-note="s6-n4">הפצת מעיינות החסידות חוצה בכל קצוי תבל</span> פועלים ביאת מלכא משיחא.`,
+                interwovenHtml: `מסע ליובאוויטש עבר מרוסיה <strong>לעיר ריגה שבלטביא ואחר כך לפולין, ועד לגלות אמריקא,</strong> עד להמקום הקבוע ד"בית רבינו" (770) – <strong>המרכז של ליובאוויטש במשך עשר שנים האחרונות ("הכל הולך אחר החיתום") דכ"ק מורי וחמי אדמו"ר מהוריי"צ נ"ע נשיא דורנו בחיים חיותו בעלמא דין</strong> (ת"ש–תש"י), <strong>וגם לאחרי הסתלקותו קדושה לא זזה ממקומה, "מעלין בקודש", "מוסיף והולך".</strong> ובדורנו נמצאים <strong>רוב מנין ורוב בנין דבני ישראל בגלות אמריקא</strong>, וזהו הטעם שגם נשיא הדור פעל משם להפצת היהדות בכל העולם. וההסברה בזה: אנו <strong>בדור האחרון של הגלות והדור הראשון של הגאולה</strong>, ולכן משלימים את הבירור גם ב<strong>חצי כדור התחתון (שבו לא היה מתן תורה)</strong> – כיוון שבהגבהת הקורה התחתונה מרימים את כל הבניין – <strong>ועל ידי הפצת מעיינות החסידות חוצה</strong> (כתשובת משיח לבעש\"ט: \"לכשיפוצו מעיינותיך חוצה\") <strong>פועלים ביאת מלכא משיחא</strong>.`,
+                defaultNote: { title: "ביאור סעיף ו' – מדוע בית רבינו נמצא דווקא באמריקה?", explanation: "קביעת \"בית רבינו\" ב-770 שבאמריקה (חצי הכדור התחתון) אינה מקרית: כאן נמצאים רוב מניין ובניין של יהדות העולם, וכאן מסיימים את עבודת הבירור במקום הנמוך ביותר – שבאמצעות הרמתו מתעלה העולם כולו. ממקום זה נפוצים מעיינות החסידות לכל קצווי תבל.", sources: "שבת כא, ב • תניא רפל\"ז • תורה אור בראשית ד, א • אגרת הבעש\"ט • \"התמים\" חוברת ב' ע' קכו." },
+                notes: {
+                    "s6-n1": { title: "\"קדושה לא זזה ממקומה – מוסיף והולך\"", explanation: "מאז רכישת 770 בשנת ת\"ש ועד היום, קדושת המקום אינה פוחתת אלא רק הולכת וגדלה מיום ליום.", sources: "שבת כא, ב • אגה\"ק סי' ז\"ך." },
+                    "s6-n2": { title: "\"רוב מנין ורוב בנין בגלות אמריקא\"", explanation: "רוב יהדות העולם הן בכמות (מניין) והן באיכות (בניין) נמצאים באמריקה, ולכן לשם גלתה השכינה יחד עם נשיא הדור.", sources: "קונטרס בית רבינו סעיף ו'." },
+                    "s6-n3": { title: "\"חצי כדור התחתון – הגבהת הקורה התחתונה\"", explanation: "בתורה אור מובא משל: כשרוצים להגביה כותל בית, מתחילים מהקורה התחתונה ואז ממילא מתרוממות כל הקורות שמעליה. כך העלאת חצי הכדור התחתון מרימה את כל העולם.", sources: "תו\"א בראשית ד, א • אג\"ק אדמו\"ר מהוריי\"צ ח\"ב תצב." },
+                    "s6-n4": { title: "\"יפוצו מעיינותיך חוצה\"", explanation: "תשובת מלך המשיח לבעל שם טוב לשאלתו \"אימתי קאתי מר?\" – \"לכשיפוצו מעיינותיך חוצה\", עד לקצווי תבל.", sources: "אגרת הקודש להבעש\"ט (כתר שם טוב בהתחלה)." }
+                }
+            },
+            {
+                id: "sec-7", letter: "ז'", title: "רמזי השמות \"יוסף יצחק\" והמספר 770 (\"פרצת\")", slideIndex: 8, has770Widget: true,
+                originalHtml: `שענין זה מרומז גם בשמו של "בית רבינו" שבדורנו: <span class="kuntres-phrase" data-note="s7-n1">ב' שמותיו של רבינו (יוסף יצחק) רומזים על הגאולה</span> – יוסף ע"ש "ביום ההוא יוסיף אדנ-י שנית ידו לקנות את שאר עמו... מאשור וממצרים... ומאיי הים", ויצחק ע"ש "אז ימלא שחוק פינו". ו"בית רבינו" – מספרו שבע מאות ושבעים ("770"), <span class="kuntres-phrase" data-note="s7-n2">גימטריא ד"פרצת"</span> ("ופרצת ימה וקדמה וצפונה ונגבה", "פרצת עליך פרץ – זה משיח", "עלה הפורץ לפניהם"), <span class="kuntres-phrase" data-note="s7-n3">וגימטריא "בית משיח"</span>. המספר 770 מורה על <span class="kuntres-phrase" data-note="s7-n4">שלימות מספר שבע (שבע, שבעים, שבע מאות)</span> – בירור העולם שנברא בז' ימים, שבעת הארצות שבפסוק ו"איי הים" (חצי כדור התחתון), שבעים שנות חיי רבינו (תר"ם–תש"י), והדור השביעי ("כל השביעין חביבין").`,
+                interwovenHtml: `<strong>ויש להוסיף, שענין זה מרומז גם בשמו של "בית רבינו" שבדורנו:</strong> ב' <strong>שמותיו</strong> של כ"ק אדמו"ר מהוריי"צ נ"ע, <strong>יוסף יצחק, רומזים על הגאולה: יוסף – על שם "ביום ההוא יוסיף אדנ-י שנית ידו... מאשור וממצרים... ומאיי הים", ויצחק – על שם הצחוק והשמחה ששלימותה בגאולה: "אז ימלא שחוק פינו".</strong> <strong>ו"בית רבינו" – מספרו שבע מאות ושבעים ("770"),</strong> שהוא <strong>הגימטריא ד"פרצת" ("ופרצת ימה וקדמה וצפונה ונגבה")</strong> – שאורה יוצאת ממנו לכל ד' רוחות העולם בפריצת גדר – ועל משיח נאמר "<strong>פרצת עליך פרץ – זה משיח, עלה הפורץ לפניהם</strong>", ובפרט ש-770 בגימטריא "<strong>בית משיח</strong>". <strong>המספר 770 מורה על שלימות מספר שבע (שבע, שבעים, שבע מאות)</strong> – שלימות בירור העולם שנברא בז' ימים, גאולת ז' הארצות ו"איי הים" (חצי כדור התחתון), שבעים שנות חיי רבינו (תר"ם–תש"י), ועבודת <strong>הדור השביעי ("כל השביעין חביבין")</strong>.`,
+                defaultNote: { title: "ביאור סעיף ז' – סוד השמות והמספר 770", explanation: "גם שמותיו של נשיא הדור (יוסף יצחק) וגם מספרו של הבית (770) נושאים רמז עמוק לגאולה: 770 הוא בגימטריא \"פרצת\" ו\"בית משיח\", והוא מבטא את השלימות הגבוהה ביותר של המספר שבע – בירור העולם בדור השביעי.", sources: "ישעיה יא, יא • תהילים קכו, ב • בראשית כח, יד; לח, כט • מיכה ב, יג • ויק\"ר כט, יא." },
+                notes: {
+                    "s7-n1": { title: "\"יוסף יצחק\" – שמות של גאולה", explanation: "יוסף: \"יוסיף ה' שנית ידו לקנות את שאר עמו\" (גאולה משבע ארצות ומאיי הים). יצחק: \"אז ימלא שחוק פינו\" – השמחה השלימה שתהיה רק בגאולה.", sources: "ישעיה יא, יא • תהילים קכו, ב • ברכות לא, א." },
+                    "s7-n2": { title: "770 = \"פרצת\"", explanation: "רומז להפצת האור לכל ארבע רוחות העולם בפריצת גדר (\"ופרצת ימה וקדמה וצפונה ונגבה\"), ולמלך המשיח הנקרא \"הפורץ\".", sources: "בראשית כח, יד • אגדת בראשית סג • מיכה ב, יג." },
+                    "s7-n3": { title: "770 = \"בית משיח\"", explanation: "ב=2, י=10, ת=400, מ=40, ש=300, י=10, ח=8 – סה\"כ 770! וכן פ=80, ר=200, צ=90, ת=400 = 770.", sources: "קונטרס בית רבינו הערה 92 (\"ודו\"ק\")." },
+                    "s7-n4": { title: "שלימות המספר שבע (7 → 70 → 700 → 770)", explanation: "מספר 7 קשור לעולם (7 ימי הבריאה, 7 מידות, 7 ארצות). 70 הוא כלול מעשר (70 שנות חיי הריי\"צ תר\"ם–תש\"י), 700 כלול ממאה, ו-770 הוא הצירוף השלם בדור השביעי.", sources: "שו\"ת הרשב\"א ח\"א ט • מגילה יז, ב • ויק\"ר כט, יא." }
+                }
+            },
+            {
+                id: "sec-8", letter: "ח'", title: "\"תלפיות\", הרחבת 770 ו\"בית משולש\"", slideIndex: 9,
+                originalHtml: `העבודה דהפצת התורה והמעיינות חוצה מ"בית רבינו" (770) נמשכת יותר מארבעים שנה (תש"י–תש"נ), ויותר מיובל שנים (ת"ש–תש"נ), ונמצא שהוא בבחינת <span class="kuntres-phrase" data-note="s8-n1">"תלפיות" ("תל שכל פיות פונים בו")</span>. וכשרואים במוחש שהולך וניתוסף במספר בני ישראל הבאים ("ברוב עם הדרת מלך") נעשה צורך והכרח <span class="kuntres-phrase" data-note="s8-n2">להגדיל ולהרחיב עוד יותר את "בית רבינו"</span> באופן דפריצת גדר ("פרצת" = 770), כמו בנין בית חדש (עד להנחת אבן פינה בערב ח"י אלול תשמ"ח). ומובן גודל הזכות להשתתף בגופו ובממונו בבניית "בית רבינו שבבבל"... ויהי רצון שעוד לפני הגדלת והרחבת "בית רבינו שבבבל", יתגלה וירד מן השמים מקדש העתיד, <span class="kuntres-phrase" data-note="s8-n3">בית המקדש השלישי והמשולש</span> (הכולל המשכן, בית ראשון ובית שני), שיתגלה תחילה ב"בית רבינו שבבבל", שגם הוא <span class="kuntres-phrase" data-note="s8-n4">"בית משולש" – בית הכנסת (תפלה), בית המדרש (תורה), ובית מעשים טובים (גמילות חסדים)</span> – ומשם יחזור לירושלים, "כי מציון תצא תורה ודבר ה' מירושלים", "תורה חדשה מאתי תצא", תיכף ומיד ממש.`,
+                interwovenHtml: `<strong>העבודה דהפצת התורה והיהדות והמעיינות חוצה מ"בית רבינו" ("770") הולכת ונמשכת וביתר שאת וביתר עוז</strong> יותר מארבעים שנה (תש"י–תש"נ), <strong>ונמצא ש"בית רבינו" ("770") הוא בבחינת "תלפיות", "תל שכל פיות פונים בו", יותר מיובל שנים (ת"ש–תש"נ),</strong> וכך יימשך "עד עולם". <strong>וכשרואים במוחש שהולך וניתוסף במספר בני ישראל שבאים ל"בית רבינו" ("ברוב עם הדרת מלך"), נעשה צורך והכרח להגדיל ולהרחיב עוד יותר את "בית רבינו"</strong> באופן דפריצת גדר ("פרצת" = 770), כמו בניין בית חדש (עד להנחת אבן פינה בערב ח"י אלול תשמ"ח). <strong>ומובן גודל הזכות דכל אחד ואחד מישראל להשתתף בגופו ובממונו בבניית "בית רבינו שבבבל" כהכנה לירידת והתגלות מקדש העתיד.</strong> <strong>ויהי רצון שעוד לפני הגדלת והרחבת "בית רבינו שבבבל", יתגלה וירד מן השמים מקדש העתיד, בית המקדש השלישי והמשולש</strong> (הכולל המשכן, בית ראשון ובית שני), <strong>שיתגלה תחילה ב"בית רבינו שבבבל", שגם הוא "בית משולש" – בית הכנסת (תפלה), בית המדרש (תורה), ובית מעשים טובים (גמילות חסדים) – ומשם יחזור לירושלים,</strong> "כי מציון תצא תורה ודבר ה' מירושלים", "תורה חדשה מאתי תצא", תיכף ומיד ממש.`,
+                defaultNote: { title: "ביאור סעיף ח' – הרחבת 770, תהילים פרק צ' ובית משולש", explanation: "לאחר למעלה מיובל שנים ש-770 משמש \"תלפיות\" ליהודים מכל העולם, ריבוי הבאים מחייב את הרחבתו כבניין חדש. ההשתתפות בבנייתו היא כהכנה לירידת בית המקדש השלישי והמשולש שיתגלה בו תחילה וישוב לירושלים.", sources: "תהילים פרק צ' (\"ה' מעון אתה היית לנו\" – \"ויהי נועם... ומעשה ידינו כוננהו\") • רמב\"ם הל' בית הבחירה פ\"א הי\"ב • ישעיה ב, ג; נא, ד.", shiurAngle: "בשיעור סופר בהתרגשות על הנחת אבן הפינה (ח\"י אלול תשמ\"ח), כאשר הרבי הרים את האבן הכבדה בעצמו ללא עזרה, והסביר כיצד ביקור ב-770 מחבר את היהודי לבית המקדש הפנימי והכללי." },
+                notes: {
+                    "s8-n1": { title: "\"תלפיות – תל שכל פיות פונים בו\"", explanation: "כינוי לבית המקדש שאליו פונים כל ישראל בתפילה, ובזמן הגלות – לבית רבינו שבבבל שרבבות יהודים מכל העולם פונים ובאים אליו.", sources: "ברכות ל, א." },
+                    "s8-n2": { title: "הרחבת 770 והנחת אבן הפינה", explanation: "בערב ח\"י אלול תשמ\"ח הניח הרבי בידו הקדושה את אבן הפינה להרחבת 770, וציין שזכות גדולה להשתתף בגופו ובממונו בבניין זה (ע\"ד \"הכל חייבין לבנות ולסעד\" במקדש).", sources: "רמב\"ם הל' בית הבחירה פ\"א הי\"ב • שיחת ח\"י אלול תשמ\"ח." },
+                    "s8-n3": { title: "\"בית המקדש השלישי והמשולש\"", explanation: "המקדש השלישי יהיה נצחי ויכלול בתוכו את המעלות של המשכן, בית ראשון ובית שני גם יחד.", sources: "שמות טו, יז (\"מקדש ה' כוננו ידיך\")." },
+                    "s8-n4": { title: "\"בית משולש\" – תורה, תפילה וגמ\"ח", explanation: "770 משמש כבית משולש הכולל את שלושת העמודים שעליהם העולם עומד: תפילה (בית כנסת), תורה (בית מדרש) ומעשים טובים (גמילות חסדים).", sources: "אבות פ\"א מ\"ב • תהילים פרק צ'." }
+                }
+            }
+        ];
+
+        const SHIUR_CHAPTERS = [
+            { num: "01", title: "פתיחה – שמחת אדר ופריסת שלום מ-770", subtitle: "עלייה במדרגות השמחה והוראת הרבי באגרות קודש", content: `חכמים אומרים "משנכנס אדר מרבים בשמחה" – ואנו עולים במדרגות השמחה מיום ליום. השיעור נפתח ב"לחיים" ובמסירת פריסת שלום חמה מ-770 בעקבות הוראת הרבי באגרות הקודש למסור פריסת שלום מאלו לאלו בין אחינו בני ישראל בכל מקום שהם. בהשגחה פרטית, השיעור עוסק במעלת הנסיעה לרבי ובקשר העמוק שלה לפרשת השבוע – פרשת פקודי.` },
+            { num: "02", title: "פרשת פקודי והשאלה הגדולה", subtitle: "מה לנו ולפרטי המשכן בזמן הגלות?", content: `פרשת פקודי היא הפרשה החמישית בסדרת פרשיות המשכן (תרומה, תצווה, כי תשא, ויקהל, פקודי). התורה חוזרת שוב ושוב לפרטי פרטים על גודל כל קרש, יריעה וחיבור – תחילה בציווי ה' למשה, אחר כך בציווי משה לעם ישראל, וכעת בביצוע בפועל. עולה השאלה: מה זה מדבר אלינו היום, לאחר שהמשכן הוחלף בבית המקדש ובית המקדש חרב? התשובה נמצאת דווקא במסכת של חודש אדר ופורים – מסכת מגילה – שמבארת כי מעולם לא הפסקנו להיות שייכים למצוות "ועשו לי מקדש ושכנתי בתוכם".` },
+            { num: "03", title: "מסע המשכן ובית המקדש בהיסטוריה", subtitle: "מכ\"ג באדר ועד \"שף ויתיב\" בבבל (וסיפור המקדש באלכסנדריה)", content: `המשכן הוקם ופורק במשך שבעה ימים מכ\"ג עד כ\"ט באדר כמעין אימון, וביום השמיני (ר\"ח ניסן) הוקם סופית וליווה את ישראל 40 שנה במדבר. בארץ ישראל עמד בגלגל, שילה (369 שנה – קירות אבן ויריעות), נוב וגבעון (כ-500 שנה בסך הכל). דוד המלך הכין את החומרים ושלמה המלך בנה את בית ראשון (410 שנה). לפני החורבן גלו יכניה (כוניה) והחרש והמסגר לבבל, לקחו אבנים ועפר מבית המקדש ("כי רצו עבדיך את אבניה") ובנו בנהרדעא את בית הכנסת "שף ויתיב" (נסע וישב). השיעור מזכיר גם את המקדש שבנו יהודי אלכסנדריה שבמצרים (שם היו מרימים דגל כדי שהעשרות אלפים ידעו מתי לענות "אמן") – מעשה שחכמים התנגדו לו כי בית הבחירה מותר רק בירושלים, בשונה מ"מקדש מעט" בגלות.` },
+            { num: "04", title: "שאלת הכותל המערבי – משל החוט (\"אל-חוטי\")", subtitle: "איך השכינה בבבל אם לא זזה מהכותל המערבי?", content: `אם בית המקדש נסע והתיישב בבבל, כיצד אמרו חז\"ל ש"מעולם לא זזה שכינה מהכותל המערבי"? הרב מביא משל נפלא מהלכות שבת: אדם שמוציא חפץ מרשות היחיד לרשות הרבים, אך בידו נשאר חוט שבאמצעותו הוא יכול למשוך את החפץ בחזרה – אינו נחשב כהוצאה מוחלטת. כך גם בית המקדש שיצא לגלות קשור כל הזמן ב"חוט אל-חוטי" אל הכותל המערבי שבירושלים, וממתין לשוב לשם בגאולה.` },
+            { num: "05", title: "הקשר לפרשת \"פקודי\" – המקום האישי שלך במקדש", subtitle: "ויקהל מול פקודי, ובדיחת הקברנים והכופר בתחיית המתים", content: `בשונה מפרשת "ויקהל" המבטאת קיבוץ כללי שבו הפרט מתמזג בקהל, פרשת "פקודי" (מפקד ומניין) מדגישה את ייחודיותו של האינדיבידואל. לכאורה בית המקדש שייך לכלל ("ביתי בית תפילה יקרא לכל העמים"), אך לפי דברי הגמרא שכל בתי הכנסיות בחו\"ל יתחברו פיזית למקדש השלישי – לכל יהודי יהיה המקום האישי ובית הכנסת שלו בתוך בית המקדש! בהקשר זה הובאה הבדיחה החסידית על הקברנים שביקשו סכום עתק פי 100 מקבורתו של כופר בתחיית המתים: "אצלנו זו רק שכירות קצרה עד תחיית המתים, אבל הוא לא מאמין וקונה את זה לנצח!". כך גם קניית מקום קבוע בבית הכנסת היא השקעה נצחית למקומך בבית המקדש השלישי.` },
+            { num: "06", title: "על פי הקבלה – ייחוד עליון וייחוד תחתון", subtitle: "מדוע בגלות השכינה היא \"לפעמים פה ולפעמים פה\"", content: `המשכן הוא מקום החיבור של הקב\"ה ועם ישראל (כמו חתן היורד ממדרגתו להתחבר). הפסוק "אלה פקודי המשכן" מרמז על ייחוד תחתון (זעיר אנפין ומלכות – ירושלים של מטה), ואילו "משכן העדות אשר פוקד על פי משה" (חכמה) מרמז על ייחוד עליון (חכמה ובינה בדעת – ירושלים של מעלה). בזמן הגלות אין עדיין חיבור מושלם ביניהם – או שמתגלה זה או שמתגלה זה – ולכן אנו מצפים לחזרת המקדש לירושלים בשלימות.` },
+            { num: "07", title: "שלושת שלבי הגאולה וירידת המקדש ב-770", subtitle: "ענני שמיא מול מטוסים, והנחת אבן הפינה ע\"י הרבי", content: `ברגע הגאולה יתרחשו שלושה דברים: (1) התגלות מלך המשיח לעיני כל העולם, (2) קיבוץ גלויות על ענני שמיא (הרבי הסביר פעם לבנות תיכון מדוע עננים ולא מטוסים: "זה יותר זול ויותר מהר"), (3) ירידת בית המקדש השלישי מן השמים – תחילה ל"בית רבינו שבבבל" (770) וברגע אחד יעקר וישוב לירושלים ("ושב" – הקב\"ה שב בעצמו). כהכנה לכך הורה הרבי על הרחבת 770 והניח בעצמו את אבן הפינה הכבדה כשהיה בסביבות גיל 90, בלי לתת לאיש לעזור לו להרימה.` },
+            { num: "08", title: "\"תלפיות\", בית המקדש הפנימי וסיפור ה-50 דולר", subtitle: "החיבור בין הגשמי לרוחני ואמרת ר' מענדל פוטרפס", content: `לשאלה האם אין די בבית המקדש הפנימי שבלב היהודי, משיב הרב: כשם שקדושת השבת זקוקה לגוף בריא וסעודת שבת כדי שתורגש, כך כדי לחוש את הגאולה הפנימית צריך להתחבר למקום הגשמי הנכון ("תלפיות"). הוזכרה אמרת ר' מענדל פוטרפס: "חסיד הוא מי שיודע לומר את הדבר הנכון במקום הנכון בזמן הנכון". לסיום סיפר הרב את חווייתו האישית מהשבוע האחרון: כיצד תקלה במטוס גרמה לו לפספס טיסת המשך בניו יורק, וזיכתה אותו בעוד ביקור מרומם ב-770 בעלות של 50 דולר בלבד!` }
+        ];
+
+        const IYUNIM_DATA = [
+            { title: "ד' אמות של הלכה – דיוק בדברי המהרש\"א", question: "בקונטרס מוסבר ע\"פ המהרש\"א ש\"ד' אמות של הלכה\" הן \"מקום קבוע שממנו יוצאת הוראה לאנשי העיר\", ואילו בלשון המהרש\"א משמע שזהו כל מקום שבו תלמיד חכם קובע את לימודו?", answer: "מכיוון שראינו בגמרא שמעבירים גם את התפילה דווקא אל מקום הלימוד, מוכרח שמדובר במקום מרכזי ומסוים בעיר – \"בית רבינו\" שבו הרב מלמד תורה ומורה הלכה, והוא ה\"שערים המצוינים בהלכה\" המקביל ללשכת הגזית." },
+            { title: "פירוט הגלויות – \"בכל מקום שגלו שכינה עמהן\"", question: "מדוע הגמרא (ובירושלמי עוד יותר באריכות) פירטה דווקא גלות מצרים, בבל, מדי, יוון ורומי, ומדוע היה צריך להדגיש שגם כשעתידין להיגאל שכינה עמהן?", answer: "ביאור הרבי ע\"פ האריז\"ל: הגלויות הן כנגד אותיות שם הוי' (מצרים – קוצו של יו\"ד, בבל – יו\"ד, מדי ופרס – ה', ישמעאל ואדום – ו'-ה'). הפירוט נועד לעודד את ישראל שסבלם אינו לחינם אלא כדי לגלות את שם הוי' בעולם, ולכן גם הגאולה אינה בדרך ממילא אלא בזכות עבודתם." },
+            { title: "אבני המקדש בבניין \"שף ויתיב\" – \"מעלין בקודש\"", question: "הרי נפסק להלכה \"מעלין בקודש ואין מורידין\", ובית כנסת נחשב \"הדיוט\" ביחס להר הבית – כיצד אם כן הותר ליכניה לבנות בית כנסת מאבני בית המקדש?", answer: "אין כבוד גדול יותר לאבני בית המקדש מאשר בניית \"בית רבינו שבבבל\" – המקום שבו שורה השכינה בזמן הגלות והוא \"תל שכל פיות פונים בו\"." },
+            { title: "שלוש המימרות בגמרא – עבר, הווה ועתיד", question: "הקונטרס מחבר שלוש מימרות שונות במסכת מגילה למהלך אחד רציף – מהו המבנה הפנימי שמאחד אותן?", answer: "העירו בזה ששלוש המימרות הן כנגד עבר, הווה ועתיד: \"בכל מקום שגלו שכינה עמהן\" (עבר), \"בית רבינו שבבבל\" (הווה), ו\"עתידין בתי כנסיות ובתי מדרשות שבחו\"ל שייקבעו בארץ ישראל\" (עתיד)." },
+            { title: "מחלוקת המגן אברהם והחתם סופר בעניין הקרקע", question: "האם גם האדמה שמתחת לבתי הכנסת תעבור לארץ ישראל (מגן אברהם – לומד מתבור וכרמל) או רק העצים והאבנים (חתם סופר)? וכיצד מתיישבים דברי הרבי כאן עם דבריו במקום אחר?", answer: "בביאור שיטת הרבי: הקדושה בקרקע קיימת כל עוד בניין בית הכנסת קיים, ואז הקרקע טפלה לבניין ותעלה עמו לירושלים ותתבטל לקדושת בית המקדש עצמו. (ויש חילוק בין בתי כנסת שחרבו לבין אלו שקיימים כעת)." },
+            { title: "המשך אמרת \"התמים\" ומהות \"אבן השתיה\"", question: "בקונטרס צוטט מ\"התמים\" שליובאוויטש היא ירושלים ובית הכנסת הוא בית המקדש, וסיים ב\"וכו'\" – מהו ההמשך שלא צוטט ומדוע?", answer: "ההמשך הוא: \"והחדר שיושב כ\"ק אדמו\"ר הוא הקדשי קדשים שלנו וכ\"ק אדמו\"ר הוא הארון אשר בו לוחות תורת ה' שלנו\". והרבי כבר ביאר בשיחת שופטים תנש\"א שנשיא הדור הוא ע\"ד \"אבן השתיה\" הנצחית הקיימת תמיד בלי שינוי ואפילו בלי גניזה." },
+            { title: "רמז ה\"ודו\"ק\" של המהרש\"א ע\"פ הבעש\"ט", question: "מדוע הקונטרס מיוסד ברובו על המהרש\"א ומסיים במילה \"ודו\"ק\" (על \"בית משיח\" = 770) שאינה נפוצה בתורת הרבי?", answer: "הבעש\"ט הסביר שיש במהרש\"א שלוש לשונות: \"ויש ליישב בדוחק\" (זמן הגלות), ו\"ודו\"ק\" ו\"וק\"ל\" (לימות המשיח – מלשון הדק היטב, דקות אלוקותו). הסיום ב\"ודו\"ק\" מרמז על ימות המשיח." },
+            { title: "הרחבת 770 כמהות השראת השכינה", question: "האם הקריאה להרחבת 770 בסעיף ח' היא פרט טכני שנוסף לקונטרס, או חלק בלתי נפרד ממהותו?", answer: "זהו עניין עיקרי המהווה את מהות הקונטרס: כיוון שעיקר השראת השכינה היא מפני שבו מתאספים כל בני ישראל (\"תלפיות\"), הרי שככל ש-770 מתרחב ומכיל יותר יהודים – כך מוכחת ומתגלה יותר השראת השכינה בו!" }
+        ];
+
+        const KAFTOR_DATA = [
+            { topic: "mikdash", topicLabel: "מקדש מעט", kuntresQuote: "החידוש ב\"שכינה עמהן\" (גם בגלות) הוא – \"גילוי השכינה... במקומות מיוחדות כמו במשכן ומקדש\", ומקום זה הוא בבתי כנסיות ובתי מדרשות, שנקראים \"מקדש מעט\".", parallels: [ { author: "מאור עיניים (בראשית, מד)", text: "סיבת הגלות היא חורבן הבית בכללות ובפרטות – הסתלקות השכינה מ\"מקדש פרטי\" שבלב כל יהודי (\"ושכנתי בתוכם\"). ומי שזוכה שגם בזמן הזה לבבו הוא בחינת מקדש פרטי ע\"י עסק התורה, נחשב אצלו כבניין הבית לפי חלקו (\"אל תקרי בניך אלא בוניך\") ומעבירין ממנו עול הגלות." }, { author: "ליקוטי מוהר\"ן (ס\"א, ב, ח)", text: "במקום שישראל יושבין שם מכבר, אפילו בחוץ לארץ, הוא בחינת קדושת ארץ ישראל ובחינת \"מקדש מעט\"; כי על ידי שישראל יושבים שם וכותבים דברי תורה, נחקקים אותיות מחכימות באוויר ומתקדש האוויר בבחינת \"אווירא דארץ ישראל מחכים\"." } ] },
+            { topic: "america", topicLabel: "המשיח יתגלה באמריקה", kuntresQuote: "בגלות זה האחרון שרוב מנין ורוב בנין דבנ\"י ביחד עם נשיא הדור נמצאו בגלות אמריקא, גלתה גם השכינה לגלות אמריקא... שבו יתגלה מקדש העתיד, ומשם ישוב לירושלים.", parallels: [ { author: "מרן הדברי חיים מצאנז זצוק\"ל", text: "מקובל מפי הרבה צדיקים שגלות אמריקה תהיה הגלות האחרונה ושם יבוא משיח צדקנו תחילה לגאלנו. ומסופר שבשביעי של פסח שהה בדביקות רבה, וכשהקיץ אמר: \"עס דאכט זיך מיר אז משיח וועט נתגלה ווערן אין אמעריקא\" (נראה לי שמשיח יתגלה באמריקה)." }, { author: "רבי אורי מראהטין והאדמו\"ר מסטרעטין", text: "כשהאדמו\"ר מסטרעטין עבר לאמריקה בשנת תר\"פ, סיפר ששמע מזקנו רבי אורי מראהטין שמבואר בספרים הקדושים שמשיח יבוא מהמדינה שבה רוב מניין ובניין של כלל ישראל, והוא רואה שידורו באמריקה וממילא יבוא משיח משם." }, { author: "המלבי\"ם והרה\"ק מרוז'ין", text: "המלבי\"ם אמר: \"משיח בהכרח שיבוא מאמריקה\". וב\"נדחי ישראל\" יישב את השמועה מהרה\"ק מרוז'ין שמשיח יבוא מרוסיה – ששניהם אמת, כי אחינו בני ישראל מרוסיה עוברים עתה לאמריקה." } ] },
+            { topic: "shvutecha", topicLabel: "את שבותך – עם שבותך", kuntresQuote: "אף כשהן נגאלין שכינה עמהן, שנאמר \"ושב ה' אלקיך את שבותך\", והשיב לא נאמר אלא ושב, מלמד שהקב\"ה שב עמהן (\"את שבותך\" כמו עם שבותך) מבין הגליות.", parallels: [ { author: "ישמח משה (פרשת בא, כג)", text: "כביכול גם ה' בעצמו יצא ממצרים, וכן לעתיד \"ושב\" ולא \"והשיב\" – כי אם היה מקבץ רק בזמן הקצוב לא נקרא שב ומקבץ, מה שאין כן כששב כביכול מדעתו ומקבץ קודם הזמן – \"אני ה' בעתה אחישנה\"." }, { author: "רבינו ה\"נועם אלימלך\" (פרשת שמות, יח)", text: "אין לנו לדאוג אלא על צער וגלות השכינה, וכך הייתה כוונת משה רבינו (\"ומאז באתי לדבר בשמך\") ודוד המלך שהתפלל \"השיבה לי ששון ישעך\" – להשיב את השכינה הקדושה, למענך ולא למעננו." }, { author: "מאור עיניים (פרשת פקודי)", text: "כוונת הבורא היא שיהיה כל יהודי משכן לה' (\"ועשו לי מקדש ושכנתי בתוכם\"). ע\"י \"סור מרע\" ותשובה אמיתית מתקיים \"ושב ה' אלקיך את שבותך\" – שהקב\"ה שב לשכון בתוך האדם כבראשונה." } ] }
+        ];
+
+        const GLOSSARY_DATA = [
+            { term: "שף ויתיב", short: "נפל/נסע וישב – בית הכנסת בנהרדעא", full: "כשגלה יכניה מלך יהודה לבבל, לקח עמו אבנים ועפר ממקום בית המקדש ובנה איתם בית כנסת מיוחד בנהרדעא שנקרא \"שף ויתיב\" – כדי ללמד שנסע המקדש מירושלים והתיישב כאן בבבל.", source: "מגילה כט, א • אגרת רב שרירא גאון • ערוך" },
+            { term: "הנשיא הוא הכל", short: "נשיא הדור שקול וכולל את כל הדור", full: "על הפסוק \"וישלח ישראל מלאכים\" מבאר רש\"י שמשה הוא ישראל וישראל הם משה, כי \"הנשיא הוא הכל\". בחסידות מוסבר שנשמת נשיא הדור היא \"היחידה הכללית\" (נשמת משיח) הכוללת את כל נשמות ישראל.", source: "רש\"י במדבר כא, כא" },
+            { term: "עשה כאן ארץ ישראל", short: "הפיכת מקום הגלות לארץ ישראל", full: "תשובת כ\"ק אדמו\"ר הצמח צדק לחסיד ששאל אם לעלות לארץ ישראל: כיוון שיהודי נמצא בחו\"ל בהשגחה פרטית, עליו לעבוד את ה' שם בתכלית השלימות ולהפוך את המקום שבו הוא נמצא לארץ ישראל.", source: "אג\"ק אדמו\"ר מהוריי\"צ ח\"א תפה • דבר מלכות פנחס תנש\"א" },
+            { term: "רוב מנין ורוב בנין", short: "רוב בכמות ורוב באיכות", full: "מושג מדיני טומאת מת המושאל לרעיון של כמות (מניין) ואיכות (בניין): רוב בני ישראל המתגוררים בגלות אמריקה מהווים רוב יהדות העולם הן בכמות והן באיכות.", source: "קונטרס בית רבינו סעיף ו'" },
+            { term: "תלפיות", short: "תל שכל פיות פונים בו", full: "כינוי לבית המקדש שבירושלים שאליו פונים כל ישראל בתפילתם, ובזמן הגלות – כינוי ל\"בית רבינו שבבבל\" (770) שרבבות יהודים מכל העולם פונים ובאים אליו.", source: "ברכות ל, א • קונטרס בית רבינו סעיף ח'" },
+            { term: "ד' אמות של הלכה", short: "מקום ההוראה המרכזי לאחר החורבן", full: "בזמן המקדש הייתה לשכת הגזית שממנה יצאה הלכה פסוקה ע\"י הסנהדרין. לאחר החורבן, \"אין לו להקב\"ה בעולמו אלא ד' אמות של הלכה\" – המקום הקבוע שממנו יוצאת הוראה לישראל (\"בית רבינו\").", source: "ברכות ח, א • מהרש\"א" },
+            { term: "פרצת / 770", short: "שמו ומספרו של בית רבינו שבדורנו", full: "770 הוא הגימטריא של \"פרצת\" (\"ופרצת ימה וקדמה וצפונה ונגבה\") ושל \"בית משיח\". כמו כן הוא מבטא את שלימות המספר שבע (7, 70, 700, 770) – שלימות בירור העולם בדור השביעי.", source: "קונטרס בית רבינו סעיף ז'" },
+            { term: "בית משולש", short: "שלימות המקדש ושלימות 770", full: "בית המקדש השלישי נקרא \"משולש\" כי הוא כולל את המשכן, בית ראשון ובית שני. גם 770 הוא \"בית משולש\" הכולל בית כנסת (תפילה), בית מדרש (תורה) ובית מעשים טובים (גמילות חסדים).", source: "קונטרס בית רבינו סעיף ח'" }
+        ];
+
+        // =========================================================================
+        // 3. APPLICATION STATE
+        // =========================================================================
+        let state = {
+            activeTab: 'home',
+            mediaSubTab: 'podcasts',
+            timelineIndex: 0,
+            slideIndex: 0,
+            slideshowTimer: null,
+            kuntresMode: 'interactive',
+            activeNote: KUNTRES_SECTIONS[0].defaultNote,
+            kaftorFilter: 'all',
+            glossaryMode: 'terms',
+            fontScale: 1,
+            theme: 'parchment',
+            openShiur: new Set([0]),
+            // Audio state
+            activePodcastIdx: null,
+            audioSpeed: 1,
+            // Quiz state
+            quizIndex: 0,
+            quizScore: 0,
+            quizAnswered: false,
+            quizSelected: null
+        };
+
+        // =========================================================================
+        // 4. NAVIGATION, THEME, SCROLL PROGRESS & FONT CONTROLS
+        // =========================================================================
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.setAttribute('aria-current', 'page');
+                    btn.classList.add('bg-gold', 'text-navy', 'font-bold');
+                    btn.classList.remove('text-slate-200', 'hover:bg-white/10');
+                } else {
+                    btn.removeAttribute('aria-current');
+                    btn.classList.remove('bg-gold', 'text-navy', 'font-bold');
+                    btn.classList.add('text-slate-200', 'hover:bg-white/10');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openMediaSection(subTab) {
+            switchTab('media');
+            switchMediaSubTab(subTab);
+        }
+
+        function switchMediaSubTab(subTab) {
+            state.mediaSubTab = subTab;
+            document.querySelectorAll('.media-sub-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`media-sub-${subTab}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.media-sub-btn').forEach(btn => {
+                if (btn.dataset.subtab === subTab) {
+                    btn.classList.add('bg-navy', 'text-white', 'shadow-sm');
+                    btn.classList.remove('theme-text-secondary');
+                } else {
+                    btn.classList.remove('bg-navy', 'text-white', 'shadow-sm');
+                    btn.classList.add('theme-text-secondary');
+                }
+            });
+        }
+
+        function setTheme(themeName) {
+            state.theme = themeName;
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-pill').forEach(btn => btn.classList.remove('bg-gold', 'text-navy', 'font-bold'));
+            const activeBtn = document.getElementById(`theme-btn-${themeName}`);
+            if (activeBtn) activeBtn.classList.add('bg-gold', 'text-navy', 'font-bold');
+            try { localStorage.setItem('mikdash_theme', themeName); } catch (e) {}
+        }
+
+        function adjustFontSize(delta) {
+            state.fontScale = Math.min(1.4, Math.max(0.85, +(state.fontScale + delta).toFixed(2)));
+            document.documentElement.style.setProperty('--reading-scale', state.fontScale);
+        }
+
+        function resetFontSize() {
+            state.fontScale = 1;
+            document.documentElement.style.setProperty('--reading-scale', 1);
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            const bar = document.getElementById('scroll-progress');
+            if (bar) bar.style.width = pct + '%';
+        });
+
+        // =========================================================================
+        // 5. PODCASTS & PERSISTENT FLOATING MINI-PLAYER
+        // =========================================================================
+        function formatTime(sec) {
+            if (!isFinite(sec) || sec < 0) return '00:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function renderPodcasts() {
+            const grid = document.getElementById('podcasts-grid');
+            grid.innerHTML = PODCASTS_DATA.map((pod, idx) => {
+                const isActive = state.activePodcastIdx === idx;
+                const audioEl = document.getElementById('global-podcast-audio');
+                const isPlaying = isActive && audioEl && !audioEl.paused;
+                return `
+                    <div class="theme-card rounded-2xl p-5 sm:p-6 shadow-md space-y-4 ${isActive ? 'ring-2 ring-gold border-gold' : ''}">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold/15 theme-gold text-xs font-bold mb-2">${pod.badge} • ${pod.duration}</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold theme-text-primary">${pod.title}</h3>
+                                <p class="text-sm theme-text-muted mt-1">${pod.subtitle}</p>
+                            </div>
+                            <button onclick="playPodcast(${idx})" class="w-12 h-12 rounded-2xl ${isPlaying ? 'bg-gold text-navy' : 'bg-navy text-goldLight'} hover:scale-105 transition flex items-center justify-center shadow-lg shrink-0 font-bold text-lg">
+                                ${isPlaying ? '❚❚' : '▶'}
+                            </button>
+                        </div>
+
+                        <!-- Key Takeaways -->
+                        <div class="p-3.5 rounded-xl theme-subtle space-y-1.5">
+                            <div class="text-xs font-bold theme-gold">נקודות מפתח בפרק:</div>
+                            <ul class="space-y-1 text-xs sm:text-sm theme-text-secondary list-disc list-inside">
+                                ${pod.takeaways.map(t => `<li>${t}</li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Clickable Chapters -->
+                        <div class="space-y-2">
+                            <div class="text-xs font-bold theme-text-primary">קפיצה לפרקים בפודקאסט:</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                ${pod.chapters.map(ch => `
+                                    <button onclick="playPodcastAt(${idx}, ${ch.time})" class="text-right px-3 py-2 rounded-xl theme-subtle hover:bg-gold/15 border border-transparent hover:border-gold/40 transition flex items-center gap-2 text-xs">
+                                        <span class="px-1.5 py-0.5 rounded bg-navy text-goldLight font-mono text-[10px] shrink-0">${ch.label}</span>
+                                        <span class="theme-text-primary font-medium truncate">${ch.title}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Download Action -->
+                        <div class="pt-2 border-t border-parchmentBorder/60 flex items-center justify-between text-xs">
+                            <span class="theme-text-muted">הנגן ממשיך לפעול גם במעבר בין לשוניות</span>
+                            <a href="${pod.src}" download="${pod.fileName}" class="font-bold theme-gold hover:underline">הורד אודיו ↓</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function playPodcast(idx) {
+            const audio = document.getElementById('global-podcast-audio');
+            const pod = PODCASTS_DATA[idx];
+            if (!pod) return;
+
+            // Pause explainer video if playing
+            const vid = document.getElementById('explainer-video');
+            if (vid && !vid.paused) vid.pause();
+
+            if (state.activePodcastIdx === idx) {
+                togglePlayPause();
+                return;
+            }
+            state.activePodcastIdx = idx;
+            audio.src = pod.src;
+            audio.playbackRate = state.audioSpeed;
+            audio.play().catch(() => {});
+            document.getElementById('mini-title').textContent = pod.title;
+            document.getElementById('mini-player').classList.remove('hidden');
+            renderPodcasts();
+            updateMiniPlayerUI();
+        }
+
+        function playPodcastAt(idx, seconds) {
+            const audio = document.getElementById('global-podcast-audio');
+            const pod = PODCASTS_DATA[idx];
+            if (!pod) return;
+
+            const vid = document.getElementById('explainer-video');
+            if (vid && !vid.paused) vid.pause();
+
+            const needLoad = state.activePodcastIdx !== idx;
+            state.activePodcastIdx = idx;
+            document.getElementById('mini-title').textContent = pod.title;
+            document.getElementById('mini-player').classList.remove('hidden');
+
+            if (needLoad) {
+                audio.src = pod.src;
+                audio.playbackRate = state.audioSpeed;
+                audio.onloadedmetadata = () => {
+                    audio.currentTime = seconds;
+                    audio.play().catch(() => {});
+                    audio.onloadedmetadata = null;
+                };
+            } else {
+                audio.currentTime = seconds;
+                audio.play().catch(() => {});
+            }
+            renderPodcasts();
+            updateMiniPlayerUI();
+        }
+
+        function togglePlayPause() {
+            const audio = document.getElementById('global-podcast-audio');
+            if (!audio.src) return;
+            if (audio.paused) audio.play().catch(() => {});
+            else audio.pause();
+            updateMiniPlayerUI();
+            renderPodcasts();
+        }
+
+        function skipAudio(delta) {
+            const audio = document.getElementById('global-podcast-audio');
+            if (!audio.src) return;
+            audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + delta));
+        }
+
+        function seekGlobalAudio(val) {
+            const audio = document.getElementById('global-podcast-audio');
+            if (!audio.duration) return;
+            audio.currentTime = (val / 100) * audio.duration;
+        }
+
+        function cycleAudioSpeed() {
+            const speeds = [1, 1.25, 1.5, 2, 0.75];
+            const next = speeds[(speeds.indexOf(state.audioSpeed) + 1) % speeds.length];
+            state.audioSpeed = next;
+            const audio = document.getElementById('global-podcast-audio');
+            audio.playbackRate = next;
+            document.getElementById('mini-speed-btn').textContent = next + 'x';
+        }
+
+        function closeMiniPlayer() {
+            const audio = document.getElementById('global-podcast-audio');
+            audio.pause();
+            document.getElementById('mini-player').classList.add('hidden');
+            state.activePodcastIdx = null;
+            renderPodcasts();
+        }
+
+        function updateMiniPlayerUI() {
+            const audio = document.getElementById('global-podcast-audio');
+            const playBtn = document.getElementById('mini-play-btn');
+            const eq = document.getElementById('mini-eq');
+            if (audio.paused) {
+                playBtn.textContent = '▶';
+                eq.classList.add('eq-paused');
+            } else {
+                playBtn.textContent = '❚❚';
+                eq.classList.remove('eq-paused');
+            }
+            document.getElementById('mini-cur-time').textContent = formatTime(audio.currentTime);
+            document.getElementById('mini-dur-time').textContent = formatTime(audio.duration);
+            if (audio.duration) {
+                document.getElementById('mini-seek').value = (audio.currentTime / audio.duration) * 100;
+            }
+        }
+
+        // =========================================================================
+        // 6. PRESENTATION SLIDES VIEWER (14 SLIDES)
+        // =========================================================================
+        function renderSlideViewer() {
+            const slide = SLIDES_DATA[state.slideIndex];
+            document.getElementById('main-slide-img').src = slide.img;
+            document.getElementById('slide-current-title').textContent = `${slide.num}. ${slide.title}`;
+            document.getElementById('slide-current-desc').textContent = slide.desc;
+            document.getElementById('slide-counter').textContent = `שקף ${slide.num} מתוך ${SLIDES_DATA.length}`;
+
+            const jumpBtn = document.getElementById('slide-kuntres-jump');
+            if (slide.kuntresId) {
+                jumpBtn.classList.remove('hidden');
+                jumpBtn.onclick = () => {
+                    switchTab('kuntres');
+                    setTimeout(() => scrollToKuntresSection(slide.kuntresId), 120);
+                };
+            } else {
+                jumpBtn.classList.add('hidden');
+            }
+
+            // Update Lightbox if open
+            document.getElementById('lightbox-img').src = slide.img;
+            document.getElementById('lightbox-title').textContent = `${slide.num}. ${slide.title}`;
+            document.getElementById('lightbox-counter').textContent = `${slide.num} / ${SLIDES_DATA.length}`;
+
+            // Render Thumbnails
+            document.getElementById('slides-thumbnails').innerHTML = SLIDES_DATA.map((s, idx) => `
+                <button onclick="selectSlide(${idx})" class="shrink-0 w-28 sm:w-32 rounded-xl overflow-hidden border-2 transition text-right ${
+                    idx === state.slideIndex ? 'border-gold ring-2 ring-gold/40 scale-[1.02]' : 'border-transparent opacity-70 hover:opacity-100'
+                }">
+                    <img src="${s.img}" alt="שקף ${s.num}" class="w-full h-16 object-cover bg-navyDeep">
+                    <div class="px-1.5 py-1 text-[10px] font-bold truncate theme-subtle theme-text-primary">${s.num}. ${s.title}</div>
+                </button>
+            `).join('');
+        }
+
+        function selectSlide(idx) {
+            state.slideIndex = idx;
+            renderSlideViewer();
+        }
+
+        function stepSlide(delta) {
+            state.slideIndex = (state.slideIndex + delta + SLIDES_DATA.length) % SLIDES_DATA.length;
+            renderSlideViewer();
+        }
+
+        function toggleSlideshow() {
+            const btn = document.getElementById('slideshow-btn');
+            if (state.slideshowTimer) {
+                clearInterval(state.slideshowTimer);
+                state.slideshowTimer = null;
+                btn.textContent = '▶ הפעלה אוטומטית';
+            } else {
+                state.slideshowTimer = setInterval(() => stepSlide(1), 5000);
+                btn.textContent = '⏸ עצור מצגת';
+            }
+        }
+
+        function openSlideLightbox() {
+            document.getElementById('slide-lightbox').classList.remove('hidden');
+            renderSlideViewer();
+        }
+
+        function closeSlideLightbox() {
+            document.getElementById('slide-lightbox').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // 7. VIDEO CHAPTERS & FILES LIBRARY
+        // =========================================================================
+        function renderVideoChapters() {
+            document.getElementById('video-chapters-list').innerHTML = VIDEO_CHAPTERS.map(ch => `
+                <button onclick="seekVideo(${ch.time})" class="w-full text-right p-3 rounded-xl theme-subtle hover:bg-gold/15 border border-transparent hover:border-gold/40 transition flex items-center gap-3">
+                    <span class="px-2 py-0.5 rounded-lg bg-navy text-goldLight font-mono text-xs font-bold shrink-0">${ch.label}</span>
+                    <span class="text-sm font-medium theme-text-primary">${ch.title}</span>
+                </button>
+            `).join('');
+        }
+
+        function seekVideo(seconds) {
+            const vid = document.getElementById('explainer-video');
+            const audio = document.getElementById('global-podcast-audio');
+            if (audio && !audio.paused) { audio.pause(); updateMiniPlayerUI(); renderPodcasts(); }
+            if (vid) {
+                vid.currentTime = seconds;
+                vid.play().catch(() => {});
+            }
+        }
+
+        function setVideoSpeed(speed) {
+            const vid = document.getElementById('explainer-video');
+            if (vid) vid.playbackRate = speed;
+            document.querySelectorAll('.vid-speed-btn').forEach(btn => {
+                if (parseFloat(btn.dataset.speed) === speed) {
+                    btn.classList.add('bg-navy', 'text-white', 'font-bold');
+                    btn.classList.remove('theme-subtle', 'theme-text-primary');
+                } else {
+                    btn.classList.remove('bg-navy', 'text-white', 'font-bold');
+                    btn.classList.add('theme-subtle', 'theme-text-primary');
+                }
+            });
+        }
+
+        function renderFilesLibrary() {
+            document.getElementById('files-library-grid').innerHTML = FILES_LIBRARY.map((f, idx) => `
+                <div class="theme-card rounded-2xl p-5 shadow-sm hover:border-gold/60 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl">${f.icon}</span>
+                            <span class="px-2.5 py-0.5 rounded-full theme-subtle theme-gold text-[11px] font-bold">${f.type}</span>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold theme-text-primary mb-1.5">${f.title}</h3>
+                        <p class="text-sm theme-text-secondary leading-relaxed">${f.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-parchmentBorder/50">
+                        <button onclick="openLibraryItem(${idx})" class="flex-1 py-2 rounded-xl bg-navy hover:bg-navyDeep text-white text-xs font-bold transition">${f.actionLabel}</button>
+                        ${f.downloadSrc ? `<a href="${f.downloadSrc}" download="${f.downloadName}" class="px-3 py-2 rounded-xl theme-subtle hover:bg-gold/20 theme-gold text-xs font-bold border border-gold/30 transition">הורד ↓</a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLibraryItem(idx) {
+            if (FILES_LIBRARY[idx] && FILES_LIBRARY[idx].onOpen) FILES_LIBRARY[idx].onOpen();
+        }
+
+        // =========================================================================
+        // 8. TIMELINE, KUNTRES, SHIUR, IYUNIM, KAFTOR, GLOSSARY & QUIZ
+        // =========================================================================
+        function renderTimeline() {
+            const stepsContainer = document.getElementById('timeline-steps');
+            stepsContainer.innerHTML = TIMELINE_DATA.map((item, idx) => {
+                const isActive = idx === state.timelineIndex;
+                return `
+                    <button onclick="selectTimeline(${idx})" class="text-right p-3 rounded-xl border transition flex flex-col justify-between ${
+                        isActive ? 'bg-navy text-white border-gold shadow-md ring-2 ring-gold/40' : 'theme-card hover:border-gold theme-text-primary'
+                    }">
+                        <div class="flex items-center justify-between w-full mb-1.5">
+                            <span class="w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center ${isActive ? 'bg-gold text-navy' : 'theme-subtle theme-gold'}">${idx + 1}</span>
+                            <span class="text-[10px] ${isActive ? 'text-goldLight' : 'theme-text-muted'}">תחנה ${idx + 1}</span>
+                        </div>
+                        <div class="font-bold text-xs sm:text-sm leading-snug">${item.shortTitle}</div>
+                    </button>
+                `;
+            }).join('');
+
+            const current = TIMELINE_DATA[state.timelineIndex];
+            document.getElementById('timeline-detail').innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-gold/15 theme-gold text-xs font-bold border border-gold/30">${current.era}</span>
+                    <span class="text-xs theme-text-muted">תחנה ${state.timelineIndex + 1} מתוך ${TIMELINE_DATA.length}</span>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold theme-text-primary mb-3">${current.title}</h3>
+                <p class="reading-content theme-text-secondary">${current.desc}</p>
+            `;
+        }
+        function selectTimeline(idx) { state.timelineIndex = idx; renderTimeline(); }
+        function stepTimeline(delta) { state.timelineIndex = (state.timelineIndex + delta + TIMELINE_DATA.length) % TIMELINE_DATA.length; renderTimeline(); }
+
+        function setKuntresMode(mode) {
+            state.kuntresMode = mode;
+            ['interactive', 'clean', 'interwoven'].forEach(m => {
+                const btn = document.getElementById(`mode-btn-${m}`);
+                if (m === mode) { btn.classList.add('bg-navy', 'text-white', 'shadow-sm'); btn.classList.remove('theme-text-secondary'); }
+                else { btn.classList.remove('bg-navy', 'text-white', 'shadow-sm'); btn.classList.add('theme-text-secondary'); }
+            });
+            const sidebar = document.getElementById('desktop-commentary-sidebar');
+            const container = document.getElementById('kuntres-container');
+            if (mode === 'interactive') {
+                sidebar.classList.remove('lg:hidden'); sidebar.classList.add('lg:block');
+                container.classList.remove('lg:col-span-12'); container.classList.add('lg:col-span-8');
+            } else {
+                sidebar.classList.add('lg:hidden'); sidebar.classList.remove('lg:block');
+                container.classList.remove('lg:col-span-8'); container.classList.add('lg:col-span-12');
+            }
+            renderKuntres();
+        }
+
+        function renderKuntres() {
+            document.getElementById('kuntres-pills').innerHTML = KUNTRES_SECTIONS.map(sec => `
+                <button onclick="scrollToKuntresSection('${sec.id}')" class="shrink-0 px-3 py-1 rounded-lg theme-subtle hover:bg-gold/20 text-xs font-semibold theme-text-primary transition">סעיף ${sec.letter}</button>
+            `).join('');
+
+            const container = document.getElementById('kuntres-container');
+            container.innerHTML = KUNTRES_SECTIONS.map((sec, idx) => {
+                let bodyContent = '';
+                if (state.kuntresMode === 'interactive') bodyContent = `<div class="font-serif reading-content theme-text-primary">${sec.originalHtml}</div>`;
+                else if (state.kuntresMode === 'clean') bodyContent = `<div class="font-serif reading-content theme-text-primary">${sec.originalHtml.replace(/class="kuntres-phrase"/g, '')}</div>`;
+                else bodyContent = `<div class="reading-content theme-text-primary">${sec.interwovenHtml}</div>`;
+
+                const widget770 = sec.has770Widget ? `
+                    <div class="mt-5 p-4 sm:p-5 rounded-xl theme-subtle border border-gold/40">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                            <span class="font-serif font-bold text-lg theme-text-primary">תרשים אינטראקטיבי: סוד המספר 770</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-gold/20 theme-gold text-xs font-bold">גימטריא ושלימות השבע</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                            <div class="theme-card p-3 rounded-xl text-center">
+                                <div class="text-xs theme-text-muted mb-1">גימטריא "פרצת"</div>
+                                <div class="font-serif font-bold text-base theme-text-primary">פ(80) + ר(200) + צ(90) + ת(400)</div>
+                                <div class="text-xl font-black theme-gold mt-1">= 770</div>
+                            </div>
+                            <div class="theme-card p-3 rounded-xl text-center">
+                                <div class="text-xs theme-text-muted mb-1">גימטריא "בית משיח"</div>
+                                <div class="font-serif font-bold text-base theme-text-primary">ב(2)+י(10)+ת(400) + מ(40)+ש(300)+י(10)+ח(8)</div>
+                                <div class="text-xl font-black theme-gold mt-1">= 770</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                            <div class="theme-card p-2.5 rounded-lg"><div class="font-black text-lg theme-gold">7</div><div class="font-semibold theme-text-primary">ימי הבריאה / 7 ארצות</div></div>
+                            <div class="theme-card p-2.5 rounded-lg"><div class="font-black text-lg theme-gold">70</div><div class="font-semibold theme-text-primary">שנות הריי"צ (תר"ם–תש"י)</div></div>
+                            <div class="theme-card p-2.5 rounded-lg"><div class="font-black text-lg theme-gold">700</div><div class="font-semibold theme-text-primary">שלימות המאות (10×10)</div></div>
+                            <div class="bg-navy text-white p-2.5 rounded-lg border border-gold"><div class="font-black text-lg text-goldLight">770</div><div class="font-semibold">שלימות הבירור בדור השביעי</div></div>
+                        </div>
+                    </div>
+                ` : '';
+
+                return `
+                    <article id="${sec.id}" class="theme-card rounded-2xl p-5 sm:p-7 shadow-sm scroll-mt-24">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-parchmentBorder/60">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-navy text-goldLight font-serif font-bold text-lg flex items-center justify-center shrink-0">${sec.letter}</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold theme-text-primary">${sec.title}</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${sec.slideIndex !== undefined ? `
+                                    <button onclick="openSlideFromKuntres(${sec.slideIndex})" class="shrink-0 px-2.5 py-1.5 rounded-lg theme-subtle hover:bg-gold/20 theme-text-primary text-xs font-semibold border transition">🖼️ שקף ${sec.slideIndex + 1}</button>
+                                ` : ''}
+                                ${state.kuntresMode === 'interactive' ? `
+                                    <button onclick="openSectionNote(${idx})" class="shrink-0 px-3 py-1.5 rounded-lg bg-gold/15 hover:bg-gold/25 theme-gold text-xs font-bold border border-gold/30 transition">ביאור הפסקה</button>
+                                ` : ''}
+                            </div>
+                        </div>
+                        ${bodyContent}
+                        ${widget770}
+                    </article>
+                `;
+            }).join('');
+
+            if (state.kuntresMode === 'interactive') {
+                document.querySelectorAll('.kuntres-phrase').forEach(el => {
+                    el.addEventListener('click', () => {
+                        document.querySelectorAll('.kuntres-phrase').forEach(p => p.classList.remove('active-phrase'));
+                        el.classList.add('active-phrase');
+                        findAndDisplayNote(el.dataset.note);
+                    });
+                });
+            }
+            renderCommentaryPanel(state.activeNote);
+        }
+
+        function openSlideFromKuntres(slideIdx) {
+            state.slideIndex = slideIdx;
+            openMediaSection('slides');
+            renderSlideViewer();
+        }
+        function scrollToKuntresSection(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        function openSectionNote(secIdx) { state.activeNote = KUNTRES_SECTIONS[secIdx].defaultNote; renderCommentaryPanel(state.activeNote); if (window.innerWidth < 1024) openMobileDrawer(); }
+        function findAndDisplayNote(noteKey) {
+            for (const sec of KUNTRES_SECTIONS) {
+                if (sec.notes && sec.notes[noteKey]) {
+                    state.activeNote = sec.notes[noteKey];
+                    renderCommentaryPanel(state.activeNote);
+                    if (window.innerWidth < 1024) openMobileDrawer();
+                    return;
+                }
+            }
+        }
+        function renderCommentaryPanel(note) {
+            const html = `
+                <div class="space-y-4 animate-fade-in">
+                    <div>
+                        <span class="text-[11px] font-bold theme-gold uppercase tracking-wider">ביאור "למבקשי השם"</span>
+                        <h4 class="font-serif text-xl font-bold theme-text-primary mt-1">${note.title}</h4>
+                    </div>
+                    <p class="text-sm sm:text-base leading-relaxed theme-text-secondary">${note.explanation}</p>
+                    ${note.sources ? `<div class="p-3 rounded-xl theme-subtle text-xs"><div class="font-bold theme-text-primary mb-1">מקורות והערות:</div><div class="theme-text-muted">${note.sources}</div></div>` : ''}
+                    ${note.shiurAngle ? `<div class="p-3.5 rounded-xl bg-gold/10 border border-gold/30 text-xs sm:text-sm"><div class="font-bold theme-gold mb-1 flex items-center gap-1.5"><span>✦</span><span>זווית מהשיעור לפרשת פקודי:</span></div><div class="theme-text-primary leading-relaxed">${note.shiurAngle}</div></div>` : ''}
+                </div>
+            `;
+            document.getElementById('sidebar-content').innerHTML = html;
+            document.getElementById('mobile-drawer-content').innerHTML = html;
+        }
+        function openMobileDrawer() { document.getElementById('mobile-drawer-overlay').classList.remove('hidden'); document.getElementById('mobile-drawer').classList.remove('translate-y-full'); }
+        function closeMobileDrawer() { document.getElementById('mobile-drawer-overlay').classList.add('hidden'); document.getElementById('mobile-drawer').classList.add('translate-y-full'); }
+
+        function renderShiur() {
+            document.getElementById('shiur-list').innerHTML = SHIUR_CHAPTERS.map((ch, idx) => {
+                const isOpen = state.openShiur.has(idx);
+                return `
+                    <div id="shiur-ch-${idx}" class="theme-card rounded-2xl overflow-hidden shadow-sm">
+                        <button onclick="toggleShiurChapter(${idx})" class="w-full text-right p-5 flex items-center justify-between gap-4 hover:bg-gold/5 transition">
+                            <div class="flex items-center gap-4">
+                                <span class="w-10 h-10 rounded-xl bg-navy text-goldLight font-serif font-bold text-base flex items-center justify-center shrink-0">${ch.num}</span>
+                                <div>
+                                    <h3 class="font-serif text-lg sm:text-xl font-bold theme-text-primary">${ch.title}</h3>
+                                    <p class="text-xs sm:text-sm theme-text-muted mt-0.5">${ch.subtitle}</p>
+                                </div>
+                            </div>
+                            <svg class="w-5 h-5 theme-gold shrink-0 transform transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="${isOpen ? 'block' : 'hidden'} px-5 pb-5 pt-1 border-t border-parchmentBorder/50">
+                            <p class="reading-content theme-text-secondary pt-3">${ch.content}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        function toggleShiurChapter(idx) { if (state.openShiur.has(idx)) state.openShiur.delete(idx); else state.openShiur.add(idx); renderShiur(); }
+        function toggleAllShiur(open) { state.openShiur.clear(); if (open) SHIUR_CHAPTERS.forEach((_, i) => state.openShiur.add(i)); renderShiur(); }
+
+        function renderIyunim() {
+            document.getElementById('iyunim-grid').innerHTML = IYUNIM_DATA.map((item, idx) => `
+                <div id="iyun-${idx}" class="theme-card rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2"><span class="px-2.5 py-0.5 rounded-md bg-navy text-goldLight text-xs font-bold">עיון ${idx + 1}</span></div>
+                        <h3 class="font-serif text-xl font-bold theme-text-primary mb-3">${item.title}</h3>
+                        <div class="p-3.5 rounded-xl theme-subtle mb-3"><div class="text-xs font-bold theme-gold mb-1">קושיה / נקודת העיון:</div><p class="text-sm leading-relaxed theme-text-primary">${item.question}</p></div>
+                        <div class="p-3.5 rounded-xl bg-gold/10 border border-gold/25"><div class="text-xs font-bold theme-text-primary mb-1">ביאור ותירוץ:</div><p class="text-sm leading-relaxed theme-text-secondary">${item.answer}</p></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterKaftor(topic) {
+            state.kaftorFilter = topic;
+            document.querySelectorAll('.kaftor-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === topic) { btn.classList.add('bg-navy', 'text-white', 'shadow-sm'); btn.classList.remove('theme-card', 'theme-text-secondary'); }
+                else { btn.classList.remove('bg-navy', 'text-white', 'shadow-sm'); btn.classList.add('theme-card', 'theme-text-secondary'); }
+            });
+            renderKaftor();
+        }
+        function renderKaftor() {
+            const filtered = state.kaftorFilter === 'all' ? KAFTOR_DATA : KAFTOR_DATA.filter(g => g.topic === state.kaftorFilter);
+            document.getElementById('kaftor-container').innerHTML = filtered.map(group => `
+                <div class="theme-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="border-b border-parchmentBorder/60 pb-3">
+                        <span class="text-xs font-bold theme-gold">נושא: ${group.topicLabel}</span>
+                        <blockquote class="font-serif text-base sm:text-lg theme-text-primary mt-1.5 pr-3 border-r-2 border-gold"><strong>כתב בקונטרס:</strong> "${group.kuntresQuote}"</blockquote>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${group.parallels.map(p => `<div class="p-4 rounded-xl theme-subtle"><h4 class="font-serif font-bold text-base theme-gold mb-2">${p.author}</h4><p class="text-sm leading-relaxed theme-text-secondary">${p.text}</p></div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchGlossaryMode(mode) {
+            state.glossaryMode = mode;
+            const tBtn = document.getElementById('gl-btn-terms');
+            const qBtn = document.getElementById('gl-btn-quiz');
+            if (mode === 'terms') {
+                document.getElementById('glossary-terms-view').classList.remove('hidden');
+                document.getElementById('glossary-quiz-view').classList.add('hidden');
+                tBtn.classList.add('bg-navy', 'text-white'); qBtn.classList.remove('bg-navy', 'text-white');
+            } else {
+                document.getElementById('glossary-terms-view').classList.add('hidden');
+                document.getElementById('glossary-quiz-view').classList.remove('hidden');
+                qBtn.classList.add('bg-navy', 'text-white'); tBtn.classList.remove('bg-navy', 'text-white');
+                renderQuiz();
+            }
+        }
+
+        function renderGlossary() {
+            const q = (document.getElementById('glossary-search')?.value || '').trim();
+            const items = GLOSSARY_DATA.filter(g => !q || g.term.includes(q) || g.short.includes(q) || g.full.includes(q));
+            document.getElementById('glossary-grid').innerHTML = items.map(item => `
+                <div onclick="this.querySelector('.gloss-full').classList.toggle('hidden')" class="theme-card rounded-2xl p-5 shadow-sm cursor-pointer hover:border-gold transition group">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <h3 class="font-serif text-xl font-bold theme-text-primary group-hover:theme-gold transition">${item.term}</h3>
+                        <span class="text-xs theme-gold font-bold">+</span>
+                    </div>
+                    <p class="text-xs theme-text-muted mb-2">${item.short}</p>
+                    <div class="gloss-full pt-3 mt-2 border-t border-parchmentBorder/50 space-y-2">
+                        <p class="text-sm leading-relaxed theme-text-secondary">${item.full}</p>
+                        <div class="text-[11px] theme-gold font-medium">מקור: ${item.source}</div>
+                    </div>
+                </div>
+            `).join('') || `<p class="col-span-full text-center theme-text-muted py-8">לא נמצאו מושגים תואמים.</p>`;
+        }
+
+        function renderQuiz() {
+            const box = document.getElementById('quiz-container');
+            if (state.quizIndex >= QUIZ_DATA.length) {
+                const pct = Math.round((state.quizScore / QUIZ_DATA.length) * 100);
+                box.innerHTML = `
+                    <div class="text-center space-y-4 py-4 animate-fade-in">
+                        <div class="text-5xl">${pct >= 75 ? '🏆' : '📚'}</div>
+                        <h3 class="font-serif text-3xl font-bold theme-text-primary">סיימת את הבוחן!</h3>
+                        <div class="text-4xl font-black theme-gold">${state.quizScore} / ${QUIZ_DATA.length} (${pct}%)</div>
+                        <p class="text-sm theme-text-secondary max-w-md mx-auto">
+                            ${pct === 100 ? 'שליטה מדהימה בכל פרטי הקונטרס, הפודקאסטים והשיעור!' : pct >= 75 ? 'יפה מאוד! יש לך הבנה מעמיקה בסוגיית בית רבינו שבבבל.' : 'התחלה מצוינת – כדאי לעבור שוב על המדריך החזותי והפודקאסטים ולנסות שוב.'}
+                        </p>
+                        <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-navy text-white font-bold text-sm hover:bg-navyDeep transition">התחל בוחן מחדש</button>
+                    </div>
+                `;
+                return;
+            }
+            const item = QUIZ_DATA[state.quizIndex];
+            box.innerHTML = `
+                <div class="flex items-center justify-between text-xs theme-text-muted">
+                    <span>שאלה ${state.quizIndex + 1} מתוך ${QUIZ_DATA.length}</span>
+                    <span class="font-bold theme-gold">ניקוד: ${state.quizScore}</span>
+                </div>
+                <div class="w-full h-2 rounded-full theme-subtle overflow-hidden">
+                    <div class="h-full bg-gold transition-all" style="width:${((state.quizIndex + 1) / QUIZ_DATA.length) * 100}%"></div>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold theme-text-primary leading-snug">${item.q}</h3>
+                <div class="space-y-2.5">
+                    ${item.options.map((opt, i) => {
+                        let cls = 'theme-subtle hover:border-gold theme-text-primary';
+                        if (state.quizAnswered) {
+                            if (i === item.correct) cls = 'bg-emerald-600/15 border-emerald-600 text-emerald-800 dark:text-emerald-300 font-bold';
+                            else if (i === state.quizSelected) cls = 'bg-rose-600/15 border-rose-600 text-rose-800 dark:text-rose-300';
+                        }
+                        return `<button onclick="answerQuiz(${i})" ${state.quizAnswered ? 'disabled' : ''} class="w-full text-right p-4 rounded-xl border transition text-sm sm:text-base ${cls}">${opt}</button>`;
+                    }).join('')}
+                </div>
+                ${state.quizAnswered ? `
+                    <div class="p-4 rounded-xl bg-gold/10 border border-gold/30 text-sm theme-text-primary space-y-2 animate-fade-in">
+                        <div class="font-bold theme-gold">${state.quizSelected === item.correct ? '✓ תשובה נכונה!' : '✕ לא מדויק'}</div>
+                        <p class="leading-relaxed theme-text-secondary">${item.exp}</p>
+                        <button onclick="nextQuizQuestion()" class="mt-2 px-5 py-2 rounded-xl bg-navy text-white text-xs font-bold hover:bg-navyDeep transition">${state.quizIndex + 1 < QUIZ_DATA.length ? 'לשאלה הבאה ←' : 'הצג תוצאות ←'}</button>
+                    </div>
+                ` : ''}
+            `;
+        }
+        function answerQuiz(optIdx) {
+            if (state.quizAnswered) return;
+            state.quizAnswered = true;
+            state.quizSelected = optIdx;
+            if (optIdx === QUIZ_DATA[state.quizIndex].correct) state.quizScore++;
+            renderQuiz();
+        }
+        function nextQuizQuestion() { state.quizIndex++; state.quizAnswered = false; state.quizSelected = null; renderQuiz(); }
+        function resetQuiz() { state.quizIndex = 0; state.quizScore = 0; state.quizAnswered = false; state.quizSelected = null; renderQuiz(); }
+
+        // =========================================================================
+        // 9. ENHANCED GLOBAL SEARCH MODAL (Includes Podcasts, Slides & Video)
+        // =========================================================================
+        function openSearchModal() {
+            document.getElementById('search-modal').classList.remove('hidden');
+            const input = document.getElementById('global-search-input');
+            input.value = '';
+            input.focus();
+            performGlobalSearch();
+        }
+        function closeSearchModal() { document.getElementById('search-modal').classList.add('hidden'); }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { closeSearchModal(); closeSlideLightbox(); }
+            if (!document.getElementById('slide-lightbox').classList.contains('hidden') || (state.activeTab === 'media' && state.mediaSubTab === 'slides')) {
+                if (e.key === 'ArrowLeft') stepSlide(1);
+                if (e.key === 'ArrowRight') stepSlide(-1);
+            }
+        });
+
+        function performGlobalSearch() {
+            const q = document.getElementById('global-search-input').value.trim();
+            const resultsEl = document.getElementById('search-results');
+            if (!q || q.length < 2) {
+                resultsEl.innerHTML = `<p class="text-center text-sm theme-text-muted py-8">הקלד לפחות 2 אותיות לחיפוש (למשל: 770, ברוקלין, שף ויתיב, ראוטר, פקודי, פרצת)</p>`;
+                return;
+            }
+            const matches = [];
+
+            PODCASTS_DATA.forEach((pod, idx) => {
+                if (pod.title.includes(q) || pod.subtitle.includes(q) || pod.takeaways.some(t => t.includes(q))) {
+                    matches.push({ badge: '🎧 פודקאסט', title: pod.title, snippet: pod.subtitle, action: () => { openMediaSection('podcasts'); playPodcast(idx); } });
+                }
+                pod.chapters.forEach(ch => {
+                    if (ch.title.includes(q)) {
+                        matches.push({ badge: `🎧 ${ch.label}`, title: `${ch.title} (${pod.title})`, snippet: 'לחץ להאזנה ישירה מנקודת הזמן הזו', action: () => { openMediaSection('podcasts'); playPodcastAt(idx, ch.time); } });
+                    }
+                });
+            });
+
+            SLIDES_DATA.forEach((s, idx) => {
+                if (s.title.includes(q) || s.desc.includes(q)) {
+                    matches.push({ badge: `🖼️ שקף ${s.num}`, title: s.title, snippet: s.desc, action: () => { state.slideIndex = idx; openMediaSection('slides'); renderSlideViewer(); } });
+                }
+            });
+
+            VIDEO_CHAPTERS.forEach(ch => {
+                if (ch.title.includes(q)) {
+                    matches.push({ badge: `🎬 וידאו ${ch.label}`, title: ch.title, snippet: 'סרטון פיענוח קונטרס בית רבינו שבבבל', action: () => { openMediaSection('video'); seekVideo(ch.time); } });
+                }
+            });
+
+            KUNTRES_SECTIONS.forEach(sec => {
+                const plain = sec.interwovenHtml.replace(/<[^>]+>/g, '');
+                if (sec.title.includes(q) || plain.includes(q)) {
+                    matches.push({ badge: 'המאמר והביאור', title: `סעיף ${sec.letter} – ${sec.title}`, snippet: plain.slice(0, 110) + '...', action: () => { switchTab('kuntres'); setTimeout(() => scrollToKuntresSection(sec.id), 100); } });
+                }
+            });
+
+            SHIUR_CHAPTERS.forEach((ch, idx) => {
+                if (ch.title.includes(q) || ch.content.includes(q)) {
+                    matches.push({ badge: 'שיעור פקודי', title: ch.title, snippet: ch.content.slice(0, 110) + '...', action: () => { switchTab('shiur'); state.openShiur.add(idx); renderShiur(); setTimeout(() => document.getElementById(`shiur-ch-${idx}`)?.scrollIntoView({behavior:'smooth'}), 100); } });
+                }
+            });
+
+            IYUNIM_DATA.forEach((item, idx) => {
+                if (item.title.includes(q) || item.question.includes(q) || item.answer.includes(q)) {
+                    matches.push({ badge: 'אוצר עיונים', title: item.title, snippet: item.question.slice(0, 110) + '...', action: () => { switchTab('iyunim'); setTimeout(() => document.getElementById(`iyun-${idx}`)?.scrollIntoView({behavior:'smooth'}), 100); } });
+                }
+            });
+
+            KAFTOR_DATA.forEach(group => {
+                group.parallels.forEach(p => {
+                    if (p.author.includes(q) || p.text.includes(q)) {
+                        matches.push({ badge: 'כפתור ופרח', title: `${p.author} (${group.topicLabel})`, snippet: p.text.slice(0, 110) + '...', action: () => { switchTab('kaftor'); filterKaftor(group.topic); } });
+                    }
+                });
+            });
+
+            GLOSSARY_DATA.forEach(g => {
+                if (g.term.includes(q) || g.full.includes(q)) {
+                    matches.push({ badge: 'מושגים', title: g.term, snippet: g.full.slice(0, 110) + '...', action: () => { switchTab('glossary'); switchGlossaryMode('terms'); document.getElementById('glossary-search').value = g.term; renderGlossary(); } });
+                }
+            });
+
+            if (matches.length === 0) {
+                const message = document.createElement('p');
+                message.className = 'text-center text-sm theme-text-muted py-8';
+                message.textContent = `לא נמצאו תוצאות עבור "${q}"`;
+                resultsEl.replaceChildren(message);
+                return;
+            }
+            window._searchActions = matches.map(m => m.action);
+            resultsEl.innerHTML = matches.map((m, i) => `
+                <button onclick="executeSearchResult(${i})" class="w-full text-right p-3 rounded-xl theme-subtle hover:border hover:border-gold transition block">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2 py-0.5 rounded bg-navy text-goldLight text-[10px] font-bold">${m.badge}</span>
+                        <span class="font-serif font-bold text-sm theme-text-primary">${m.title}</span>
+                    </div>
+                    <p class="text-xs theme-text-muted line-clamp-2">${m.snippet}</p>
+                </button>
+            `).join('');
+        }
+        function executeSearchResult(index) { closeSearchModal(); if (window._searchActions && window._searchActions[index]) window._searchActions[index](); }
+
+        // =========================================================================
+        // 10. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'parchment';
+            try { savedTheme = localStorage.getItem('mikdash_theme') || 'parchment'; } catch (e) {}
+            setTheme(savedTheme);
+            switchTab('home');
+            switchMediaSubTab('podcasts');
+            renderTimeline();
+            renderPodcasts();
+            renderSlideViewer();
+            renderVideoChapters();
+            renderFilesLibrary();
+            setKuntresMode('interactive');
+            renderShiur();
+            renderIyunim();
+            filterKaftor('all');
+            switchGlossaryMode('terms');
+            renderGlossary();
+
+            const audio = document.getElementById('global-podcast-audio');
+            audio.addEventListener('timeupdate', updateMiniPlayerUI);
+            audio.addEventListener('loadedmetadata', updateMiniPlayerUI);
+            audio.addEventListener('play', () => { updateMiniPlayerUI(); renderPodcasts(); });
+            audio.addEventListener('pause', () => { updateMiniPlayerUI(); renderPodcasts(); });
+            audio.addEventListener('ended', () => { updateMiniPlayerUI(); renderPodcasts(); });
+        });
+    </script>
+</body>
+</html>
